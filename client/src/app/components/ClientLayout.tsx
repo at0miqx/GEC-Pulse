@@ -3,6 +3,7 @@
 import React from 'react';
 import { UserProvider } from '../context/UserContext';
 import Sidebar from './Sidebar';
+import UserProfileModal from './UserProfileModal';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,6 +14,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           {children}
         </main>
       </div>
+      <UserProfileModal />
     </UserProvider>
   );
 }

@@ -3,16 +3,22 @@ import Post from '../models/Post';
 
 const router = Router();
 
-// GET /api/posts - List all posts with optional tag filter
+// GET /api/posts - List all posts with optional tag/author/type filters
 router.get('/', async (req: Request, res: Response) => {
   try {
-    const { tag } = req.query;
+    const { tag, author, type } = req.query;
     const filter: Record<string, unknown> = {};
     if (tag && tag !== '#all' && tag !== 'all') {
       filter.streamTag = tag as string;
     }
+    if (author) {
+      filter.author = author as string;
+    }
+    if (type) {
+      filter.type = type as string;
+    }
     const posts = await Post.find(filter)
-      .populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner')
+      .populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner aggregateScore assignmentsCompleted totalAssignments')
       .populate('comments.author', 'name avatarUrl')
       .sort({ createdAt: -1 });
     res.json(posts);
@@ -26,7 +32,7 @@ router.post('/', async (req: Request, res: Response) => {
   try {
     const { author, type, text, streamTag } = req.body;
     const post = await Post.create({ author, type, text, streamTag: streamTag || '#all' });
-    const populated = await post.populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner');
+    const populated = await post.populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner aggregateScore assignmentsCompleted totalAssignments');
     res.status(201).json(populated);
   } catch (error) {
     res.status(500).json({ message: 'Server error creating post', error });
@@ -57,7 +63,7 @@ router.patch('/:id/upvote', async (req: Request, res: Response) => {
     }
 
     await post.save();
-    const populated = await post.populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner');
+    const populated = await post.populate('author', 'name empId avatarUrl stream phase karmaXp isFrontrunner aggregateScore assignmentsCompleted totalAssignments');
     res.json(populated);
   } catch (error) {
     res.status(500).json({ message: 'Server error toggling upvote', error });
@@ -76,7 +82,7 @@ router.post('/:id/comments', async (req: Request, res: Response) => {
     post.comments.push({ author, text, createdAt: new Date() });
     await post.save();
     const populated = await post.populate([
-      { path: 'author', select: 'name empId avatarUrl stream phase karmaXp isFrontrunner' },
+      { path: 'author', select: 'name empId avatarUrl stream phase karmaXp isFrontrunner aggregateScore assignmentsCompleted totalAssignments' },
       { path: 'comments.author', select: 'name avatarUrl' },
     ]);
     res.status(201).json(populated);

@@ -40,7 +40,7 @@ const TIME_SLOTS = [
 ];
 
 export default function BookingPage() {
-  const { activeUser } = useUser();
+  const { activeUser, setViewedUser } = useUser();
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('All Stack');
@@ -240,7 +240,8 @@ export default function BookingPage() {
                   <img
                     src={mentor.avatarUrl}
                     alt={mentor.name}
-                    className="absolute -bottom-6 left-4 w-14 h-14 rounded-xl bg-white border-2 border-white shadow-sm"
+                    className="absolute -bottom-6 left-4 w-14 h-14 rounded-xl bg-white border-2 border-white shadow-sm cursor-pointer hover:opacity-85 transition-opacity"
+                    onClick={() => setViewedUser(mentor as any)}
                   />
                   <div className="absolute top-3 right-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
                     <Star className="w-3 h-3 text-accent fill-accent" />
@@ -249,7 +250,12 @@ export default function BookingPage() {
                 </div>
 
                 <div className="p-4 pt-8">
-                  <h4 className="text-sm font-bold text-text-primary">{mentor.name}</h4>
+                  <h4
+                    className="text-sm font-bold text-text-primary cursor-pointer hover:text-primary hover:underline"
+                    onClick={() => setViewedUser(mentor as any)}
+                  >
+                    {mentor.name}
+                  </h4>
                   <p className="text-xs text-text-muted mt-0.5">{meta.title}</p>
 
                   {/* Tags */}

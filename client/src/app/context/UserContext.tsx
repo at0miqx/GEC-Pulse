@@ -22,6 +22,8 @@ interface UserContextType {
   allUsers: User[];
   switchUser: (userId: string) => void;
   loading: boolean;
+  viewedUser: User | null;
+  setViewedUser: (user: User | null) => void;
 }
 
 const UserContext = createContext<UserContextType>({
@@ -29,6 +31,8 @@ const UserContext = createContext<UserContextType>({
   allUsers: [],
   switchUser: () => {},
   loading: true,
+  viewedUser: null,
+  setViewedUser: () => {},
 });
 
 export const useUser = () => useContext(UserContext);
@@ -37,6 +41,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [activeUser, setActiveUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [viewedUser, setViewedUser] = useState<User | null>(null);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -70,7 +75,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <UserContext.Provider value={{ activeUser, allUsers, switchUser, loading }}>
+    <UserContext.Provider value={{ activeUser, allUsers, switchUser, loading, viewedUser, setViewedUser }}>
       {children}
     </UserContext.Provider>
   );

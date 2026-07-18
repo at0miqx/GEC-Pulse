@@ -12,20 +12,10 @@ import {
   Gift,
   Trophy,
   PartyPopper,
+  X,
 } from 'lucide-react';
-import { useUser } from './context/UserContext';
+import { useUser, User } from './context/UserContext';
 import api from './lib/api';
-
-interface Author {
-  _id: string;
-  name: string;
-  empId: string;
-  avatarUrl: string;
-  stream: string;
-  phase: string;
-  karmaXp: number;
-  isFrontrunner: boolean;
-}
 
 interface Comment {
   _id: string;
@@ -36,7 +26,7 @@ interface Comment {
 
 interface Post {
   _id: string;
-  author: Author;
+  author: User;
   type: 'milestone' | 'codered' | 'general';
   text: string;
   streamTag: string;
@@ -86,12 +76,16 @@ function useCountdown() {
 }
 
 export default function CampusFeedPage() {
-  const { activeUser } = useUser();
+  const { activeUser, allUsers, setViewedUser } = useUser();
   const [posts, setPosts] = useState<Post[]>([]);
   const [activeFilter, setActiveFilter] = useState('#all');
   const [postText, setPostText] = useState('');
   const [postType, setPostType] = useState<'general' | 'milestone' | 'codered'>('general');
   const [showTypeMenu, setShowTypeMenu] = useState(false);
+  const [attachedMilestone, setAttachedMilestone] = useState('');
+  const [showMilestoneMenu, setShowMilestoneMenu] = useState(false);
+  const [showCustomMilestone, setShowCustomMilestone] = useState(false);
+  const [customMilestone, setCustomMilestone] = useState('');
   const [expandedComments, setExpandedComments] = useState<Set<string>>(new Set());
   const [commentTexts, setCommentTexts] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -123,15 +117,24 @@ export default function CampusFeedPage() {
         codered: '#java-stream',
         general: '#all',
       };
+      
+      let finalType = postType;
+      let finalBody = postText;
+      if (attachedMilestone) {
+        finalType = 'milestone';
+        finalBody = `[Milestone: ${attachedMilestone}]\n${postText}`;
+      }
+
       const res = await api.post('/posts', {
         author: activeUser._id,
-        type: postType,
-        text: postText,
-        streamTag: tagMap[postType],
+        type: finalType,
+        text: finalBody,
+        streamTag: tagMap[finalType],
       });
       setPosts((prev) => [res.data, ...prev]);
       setPostText('');
       setPostType('general');
+      setAttachedMilestone('');
     } catch (err) {
       console.error('Failed to create post:', err);
     }
@@ -202,6 +205,21 @@ export default function CampusFeedPage() {
                 placeholder="Share a milestone or ask for debug help..."
                 className="w-full resize-none rounded-lg border border-border bg-surface p-3 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all min-h-[80px]"
               />
+              
+              {/* Milestone preview chip */}
+              {attachedMilestone && (
+                <div className="mt-2 flex items-center justify-between p-2.5 bg-accent-light border border-accent/20 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <Trophy className="w-4 h-4 text-accent" />
+                    <span className="text-xs font-semibold text-accent">Attached Accomplishment:</span>
+                    <span className="text-xs font-bold text-text-primary">{attachedMilestone}</span>
+                  </div>
+                  <button onClick={() => setAttachedMilestone('')} className="text-text-muted hover:text-error transition-colors cursor-pointer">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
               <div className="flex items-center justify-between mt-3">
                 <div className="flex items-center gap-2">
                   {/* Post Type Selector */}
@@ -230,6 +248,50 @@ export default function CampusFeedPage() {
                             {type.charAt(0).toUpperCase() + type.slice(1).replace('codered', 'Code Red')}
                           </button>
                         ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Add Milestone Button */}
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowMilestoneMenu(!showMilestoneMenu)}
+                      className="btn-ghost text-xs gap-1.5"
+                    >
+                      <Award className="w-4 h-4 text-primary" />
+                      Add Milestone
+                      <ChevronDown className="w-3 h-3" />
+                    </button>
+                    {showMilestoneMenu && (
+                      <div className="absolute top-full left-0 mt-1 bg-white rounded-lg border border-border shadow-lg z-20 min-w-[240px] p-1.5 animate-fade-in space-y-1">
+                        <p className="text-[10px] font-bold text-text-muted uppercase px-2 py-1">Achievements & Certifications</p>
+                        {[
+                          '🏆 Cleared FA1 Exam: 96%',
+                          '🥇 Scored 100% on SQL Assessment',
+                          '🎓 Completed Advanced Java Specialization',
+                          '☁️ Certified AWS Cloud Practitioner',
+                          '💻 Placed 1st in GEC Hackathon 2024'
+                        ].map((m) => (
+                          <button
+                            key={m}
+                            onClick={() => {
+                              setAttachedMilestone(m);
+                              setShowMilestoneMenu(false);
+                            }}
+                            className="w-full text-left px-2.5 py-1.5 rounded hover:bg-surface text-xs text-text-primary transition-colors cursor-pointer"
+                          >
+                            {m}
+                          </button>
+                        ))}
+                        <button
+                          onClick={() => {
+                            setShowCustomMilestone(true);
+                            setShowMilestoneMenu(false);
+                          }}
+                          className="w-full text-left px-2.5 py-1.5 rounded hover:bg-surface text-xs font-semibold text-primary transition-colors border-t border-border mt-1 cursor-pointer"
+                        >
+                          ✍️ Add Custom Accomplishment...
+                        </button>
                       </div>
                     )}
                   </div>
@@ -303,11 +365,15 @@ export default function CampusFeedPage() {
                     <img
                       src={post.author.avatarUrl}
                       alt={post.author.name}
-                      className="w-10 h-10 rounded-full bg-surface"
+                      className="w-10 h-10 rounded-full bg-surface cursor-pointer hover:opacity-85 transition-opacity"
+                      onClick={() => setViewedUser(post.author)}
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-text-primary">
+                        <span
+                          className="text-sm font-semibold text-text-primary hover:text-primary hover:underline cursor-pointer"
+                          onClick={() => setViewedUser(post.author)}
+                        >
                           {post.author.name}
                         </span>
                         <span className="text-xs text-text-muted">
@@ -335,7 +401,55 @@ export default function CampusFeedPage() {
                 </div>
 
                 {/* Post Body */}
-                <p className="text-sm text-text-primary leading-relaxed mb-3">{post.text}</p>
+                {(() => {
+                  const match = post.text.match(/^\[Milestone:\s*([^\]]+)\]\n?([\s\S]*)$/);
+                  if (match) {
+                    const milestoneText = match[1];
+                    const remainingText = match[2];
+                    return (
+                      <div className="space-y-3 mb-3">
+                        <div className="p-4 bg-accent-light border border-accent/20 rounded-xl flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <Trophy className="w-5 h-5 text-accent" />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Accomplishment Verified</p>
+                            <p className="text-sm font-bold text-accent">{milestoneText}</p>
+                          </div>
+                        </div>
+                        {remainingText && (
+                          <p className="text-sm text-text-primary leading-relaxed">{remainingText}</p>
+                        )}
+                      </div>
+                    );
+                  }
+                  
+                  // Fallback for seeded milestones
+                  if (post.type === 'milestone' && (post.text.startsWith('Cleared FA1:') || post.text.startsWith('🏆') || post.text.includes('Cleared FA1'))) {
+                    // Extract FA1 phrase
+                    const fa1Match = post.text.match(/(Cleared FA1:?\s*\d+%)|(Passed\s*\(\d+%\))/i);
+                    const milestoneTitle = fa1Match ? fa1Match[0] : 'Cleared FA1: 96%';
+                    const descriptionText = post.text.replace(milestoneTitle, '').trim().replace(/^:\s*/, '').replace(/^\s*🏆\s*/, '');
+                    return (
+                      <div className="space-y-3 mb-3">
+                        <div className="p-4 bg-accent-light border border-accent/20 rounded-xl flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <Trophy className="w-5 h-5 text-accent" />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Accomplishment Verified</p>
+                            <p className="text-sm font-bold text-accent">🏆 {milestoneTitle}</p>
+                          </div>
+                        </div>
+                        {descriptionText && (
+                          <p className="text-sm text-text-primary leading-relaxed">{descriptionText}</p>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return <p className="text-sm text-text-primary leading-relaxed mb-3">{post.text}</p>;
+                })()}
 
                 {/* Stream Tags */}
                 {post.streamTag && post.streamTag !== '#all' && (
@@ -396,10 +510,14 @@ export default function CampusFeedPage() {
                         <img
                           src={comment.author.avatarUrl}
                           alt=""
-                          className="w-7 h-7 rounded-full bg-surface flex-shrink-0 mt-0.5"
+                          className="w-7 h-7 rounded-full bg-surface flex-shrink-0 mt-0.5 cursor-pointer hover:opacity-85 transition-opacity"
+                          onClick={() => setViewedUser(comment.author as any)}
                         />
                         <div className="flex-1 bg-surface rounded-lg px-3 py-2">
-                          <span className="text-xs font-semibold text-text-primary">
+                          <span
+                            className="text-xs font-semibold text-text-primary hover:text-primary hover:underline cursor-pointer"
+                            onClick={() => setViewedUser(comment.author as any)}
+                          >
                             {comment.author.name}
                           </span>
                           <p className="text-xs text-text-secondary mt-0.5">{comment.text}</p>
@@ -446,20 +564,39 @@ export default function CampusFeedPage() {
             </h3>
           </div>
           <div className="space-y-3">
-            {KUDOS_ENTRIES.map((entry, i) => (
-              <div key={i} className="flex gap-3 group">
-                <div className={`w-8 h-8 rounded-full ${entry.color} flex items-center justify-center flex-shrink-0`}>
-                  <span className="text-[10px] font-bold text-white">{entry.initials}</span>
+            {KUDOS_ENTRIES.map((entry, i) => {
+              const fromUser = allUsers.find(u => u.name.toLowerCase().startsWith(entry.from.split(' ')[0].toLowerCase()));
+              const toUser = allUsers.find(u => u.name.toLowerCase().startsWith(entry.to.split(' ')[0].toLowerCase()));
+              return (
+                <div key={i} className="flex gap-3 group">
+                  <div
+                    className={`w-8 h-8 rounded-full ${entry.color} flex items-center justify-center flex-shrink-0 cursor-pointer hover:opacity-85 transition-opacity`}
+                    onClick={() => fromUser && setViewedUser(fromUser)}
+                  >
+                    <span className="text-[10px] font-bold text-white">{entry.initials}</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-text-primary leading-relaxed">
+                      <span
+                        className="font-semibold cursor-pointer hover:text-primary hover:underline"
+                        onClick={() => fromUser && setViewedUser(fromUser)}
+                      >
+                        {entry.from}
+                      </span>{' '}
+                      gifted a &apos;{entry.badge}&apos; to{' '}
+                      <span
+                        className="font-semibold cursor-pointer hover:text-primary hover:underline"
+                        onClick={() => toUser && setViewedUser(toUser)}
+                      >
+                        {entry.to}
+                      </span>{' '}
+                      for {entry.reason}.
+                    </p>
+                    <p className="text-[10px] text-text-muted mt-0.5">{entry.time}</p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-xs text-text-primary leading-relaxed">
-                    <span className="font-semibold">{entry.from}</span> gifted a &apos;{entry.badge}&apos; to{' '}
-                    <span className="font-semibold">{entry.to}</span> for {entry.reason}.
-                  </p>
-                  <p className="text-[10px] text-text-muted mt-0.5">{entry.time}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <button className="w-full mt-4 text-xs font-semibold text-primary hover:underline">
             View All Recognition
@@ -518,6 +655,46 @@ export default function CampusFeedPage() {
           </div>
         </div>
       </div>
+
+      {/* Custom Milestone Overlay */}
+      {showCustomMilestone && (
+        <div className="fixed inset-0 bg-black/45 backdrop-blur-sm z-50 flex items-center justify-center animate-fade-in">
+          <div className="bg-white rounded-xl w-[400px] p-5 shadow-2xl animate-slide-up space-y-4">
+            <div className="flex items-center justify-between border-b border-border pb-2.5">
+              <h3 className="text-sm font-bold text-text-primary">Add Custom Accomplishment</h3>
+              <button onClick={() => setShowCustomMilestone(false)} className="text-text-muted hover:text-text-primary cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-text-muted mb-1">Accomplishment Title</label>
+              <input
+                type="text"
+                placeholder="e.g. Scored 98% in Java OOP Module"
+                value={customMilestone}
+                onChange={(e) => setCustomMilestone(e.target.value)}
+                className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button onClick={() => setShowCustomMilestone(false)} className="btn-ghost text-xs px-3 py-1.5 cursor-pointer">
+                Cancel
+              </button>
+              <button
+                disabled={!customMilestone.trim()}
+                onClick={() => {
+                  setAttachedMilestone(`🏆 ${customMilestone.trim()}`);
+                  setCustomMilestone('');
+                  setShowCustomMilestone(false);
+                }}
+                className="btn-primary text-xs px-4 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Add Achievement
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
