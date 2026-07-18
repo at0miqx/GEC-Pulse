@@ -1,0 +1,7 @@
+Frontrunners is a merit based initiative designed to recognize and nurture a select group of freshers who have demonstrated exceptional academic achievement and potential. The program aims to provide select freshers with differentiated opportunities that extend beyond the training curriculum and empower them to emerge as change agents within the organization
+As the first assignment under this initiative, you will work as a team of 3 members to conceptualize and build a prototype for a mobile / web portal that enables freshers across GEC to:
+Share their achievements, milestones, certifications and accomplishments.
+Showcase learning experiences and success stories
+Foster a culture of recognition, inspiration and community building
+
+Design an engaging, user-friendly and scalable solution that can become the go to engagement platform for freshers
