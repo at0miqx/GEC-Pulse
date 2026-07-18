@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEC Pulse - My Trek</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#98cbff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#000510",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#00050e",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary-fixed": "#380d00",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-secondary-fixed-variant": "#802900",
+                    "on-primary-fixed-variant": "#004a77",
+                    "surface-container": "#eceef0",
+                    "surface-container-high": "#e6e8ea",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "tertiary-container": "#68788f",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary": "#4f5f75",
+                    "secondary-fixed-dim": "#ffb59a",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline": "#707882",
+                    "outline-variant": "#bfc7d2",
+                    "on-secondary-container": "#501600",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#404751",
+                    "secondary-container": "#fd5900",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#007cc3",
+                    "secondary": "#a83900",
+                    "secondary-fixed": "#ffdbcf",
+                    "on-surface": "#191c1e",
+                    "primary-fixed": "#cfe5ff",
+                    "on-background": "#191c1e",
+                    "background": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed-dim": "#98cbff",
+                    "on-primary": "#ffffff",
+                    "primary": "#00629c",
+                    "on-primary-fixed": "#001d33",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "surface-tint": "#00639c",
+                    "error-container": "#ffdad6",
+                    "surface": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit-xs": "4px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-desktop": "32px",
+                    "unit-md": "16px",
+                    "unit-lg": "24px",
+                    "unit-xl": "32px",
+                    "unit-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .pulse-blue { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(1.1); } }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface border-r border-outline-variant flex flex-col py-unit-xl z-50">
+<div class="px-unit-md mb-unit-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">GEC Pulse</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Frontrunners Initiative</p>
+</div>
+<nav class="flex-1 space-y-unit-xs px-0">
+<!-- Campus Feed -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+<span>Campus Feed</span>
+</a>
+<!-- My Trek (Active) -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md border-l-4 border-primary text-primary font-title-md text-title-md bg-surface-container-low active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span>My Trek</span>
+</a>
+<!-- Change Agent Booking -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Change Agent Booking</span>
+</a>
+<!-- GEC Wiki Vault -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>GEC Wiki Vault</span>
+</a>
+</nav>
+<div class="mt-auto px-unit-md pt-unit-md border-t border-outline-variant">
+<div class="bg-secondary-fixed text-on-secondary-fixed p-unit-sm rounded-lg mb-unit-md flex items-center justify-center gap-unit-sm font-bold text-label-md">
+<span>Karma XP 🔥 140</span>
+</div>
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<div class="flex items-center gap-unit-md mt-unit-md">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of Rahul Sharma, a young Indian tech professional, smiling confidently. He is wearing a dark navy blazer over a clean white shirt. The background is a soft-focus corporate office with warm lighting and a modern aesthetic, consistent with high-end corporate portraiture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQBQEM3USfcQw0oc_c28aTmkBKYzS_LO5hQ7clOWUnfH0tzWKjqGMlOPApsl7L9In8Ju65E74TdXgq9eYqsCZrQykFTbQFwsaFoaQbCz6Dl_31tg_afdPE2e9FaqeuwQNk8QjkZqHxZKYRzDl2jX5Bef4Jr8BJXYBoXYCN5MI96O3at57K4lNQbE0iu3-TZSFNrlIwyeGmp4oBcHFEYPfHglZsDbQpVie3lH0CtK19V6C4qt_-r23szxEg41FvXJF1CgzErIDikLAn"/>
+<div class="flex flex-col">
+<span class="font-title-md text-on-surface leading-tight">Rahul Sharma</span>
+<span class="font-label-md text-on-surface-variant">Frontrunner</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface flex items-center justify-between px-margin-desktop z-40 border-b border-outline-variant">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">My Trek</h2>
+<div class="flex items-center gap-unit-lg">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary outline-none" placeholder="Search milestones..." type="text"/>
+</div>
+<div class="flex items-center gap-unit-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-px h-6 bg-outline-variant"></div>
+<div class="flex items-center gap-unit-sm">
+<span class="font-label-md text-on-surface-variant">Lvl 12 Candidate</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 p-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto space-y-unit-xl">
+<!-- Metric Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface p-unit-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-unit-sm">
+<span class="text-on-surface-variant font-label-md">Current Aggregate</span>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<div class="flex flex-baseline gap-unit-xs">
+<h3 class="font-display-lg text-display-lg text-secondary" id="display-aggregate">88.5%</h3>
+<span class="text-on-secondary-fixed-variant font-label-md">Avg</span>
+</div>
+<div class="mt-unit-md w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full" id="progress-bar-aggregate" style="width: 88.5%"></div>
+</div>
+</div>
+<div class="bg-surface p-unit-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-unit-sm">
+<span class="text-on-surface-variant font-label-md">Assignments</span>
+<span class="material-symbols-outlined text-primary">assignment</span>
+</div>
+<div class="flex flex-baseline gap-unit-xs">
+<h3 class="font-display-lg text-display-lg text-primary">12/15</h3>
+<span class="text-on-primary-fixed-variant font-label-md">Completed</span>
+</div>
+<p class="mt-unit-md text-on-surface-variant font-body-md">3 remaining in specialization phase</p>
+</div>
+<div class="bg-surface p-unit-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-unit-sm">
+<span class="text-on-surface-variant font-label-md">Current Status</span>
+<span class="material-symbols-outlined text-tertiary">star</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-lg text-title-lg text-on-surface">Frontrunner Candidate</h3>
+<div class="mt-unit-sm flex items-center gap-unit-xs">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-label-md text-on-surface-variant uppercase tracking-wider">Active Stream</span>
+</div>
+</div>
+<div class="mt-unit-lg flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">NEXT LEVEL</span>
+<span class="text-primary font-bold">LEGACY LEADER</span>
+</div>
+</div>
+</section>
+<!-- Stepper Timeline Map -->
+<section class="bg-surface p-unit-xl rounded-xl border border-outline-variant overflow-hidden relative">
+<h4 class="font-title-lg text-title-lg mb-unit-xl">Projected Roadmap</h4>
+<div class="relative flex items-center justify-between w-full pb-unit-xl overflow-x-auto hide-scrollbar">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-1 bg-surface-container-highest -translate-y-12"></div>
+<div class="absolute top-1/2 left-0 w-[50%] h-1 bg-primary -translate-y-12 transition-all duration-500"></div>
+<!-- Milestone 1: Induction -->
+<div class="relative flex flex-col items-center min-w-[160px] z-10">
+<div class="w-12 h-12 rounded-full bg-green-100 border-2 border-green-500 flex items-center justify-center text-green-600 mb-unit-sm bg-white">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="font-title-md text-on-surface text-center">Induction</span>
+<span class="text-label-md text-green-600 font-bold uppercase mt-1">Completed Day 2</span>
+</div>
+<!-- Milestone 2: Generic Eval FA1 -->
+<div class="relative flex flex-col items-center min-w-[160px] z-10">
+<div class="w-12 h-12 rounded-full bg-green-100 border-2 border-green-500 flex items-center justify-center text-green-600 mb-unit-sm bg-white">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="font-title-md text-on-surface text-center">Generic Eval FA1</span>
+<span class="text-label-md text-green-600 font-bold uppercase mt-1">Passed (94%)</span>
+</div>
+<!-- Milestone 3: Stream Specialization -->
+<div class="relative flex flex-col items-center min-w-[160px] z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container border-2 border-primary flex items-center justify-center text-white mb-unit-sm pulse-blue shadow-lg">
+<span class="material-symbols-outlined">sync_alt</span>
+</div>
+<span class="font-title-md text-primary font-bold text-center">Specialization</span>
+<span class="text-label-md text-primary-container font-bold uppercase mt-1">In Progress (W3)</span>
+</div>
+<!-- Milestone 4: Advanced Capstone -->
+<div class="relative flex flex-col items-center min-w-[160px] z-10">
+<div class="w-12 h-12 rounded-full bg-surface-container border-2 border-outline-variant flex items-center justify-center text-on-surface-variant mb-unit-sm bg-white">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<span class="font-title-md text-on-surface-variant text-center opacity-60">Advanced Capstone</span>
+<span class="text-label-md text-on-surface-variant mt-1">Locked</span>
+</div>
+<!-- Milestone 5: Graduation -->
+<div class="relative flex flex-col items-center min-w-[160px] z-10">
+<div class="w-12 h-12 rounded-full bg-surface-container border-2 border-outline-variant flex items-center justify-center text-on-surface-variant mb-unit-sm bg-white">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="font-title-md text-on-surface-variant text-center opacity-60">Graduation</span>
+<span class="text-label-md text-on-surface-variant mt-1">Goal</span>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Risk Simulator + Detail Card -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Risk Simulator Card -->
+<div class="lg:col-span-2 bg-surface p-unit-xl rounded-xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-unit-lg pointer-events-none">
+<span class="material-symbols-outlined text-surface-container-highest text-8xl opacity-20">calculate</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md mb-unit-sm">Risk Simulator</h4>
+<p class="text-on-surface-variant font-body-md mb-unit-xl max-w-lg">Input your hypothetical scores for upcoming assessments to project your final aggregate and identify potential risks.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div class="space-y-unit-md">
+<div>
+<label class="block font-label-md text-on-surface-variant mb-unit-xs">Module 3 Evaluation (%)</label>
+<input class="risk-input w-full p-unit-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-title-md font-bold text-on-surface" data-weight="0.3" max="100" min="0" type="number" value="90"/>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-unit-xs">Capstone Project (%)</label>
+<input class="risk-input w-full p-unit-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-title-md font-bold text-on-surface" data-weight="0.4" max="100" min="0" type="number" value="85"/>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-unit-xs">Final Showcase (%)</label>
+<input class="risk-input w-full p-unit-sm border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all text-title-md font-bold text-on-surface" data-weight="0.3" max="100" min="0" type="number" value="88"/>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center bg-surface-container-low rounded-xl p-unit-xl border border-outline-variant">
+<span class="font-label-md text-on-surface-variant uppercase tracking-widest mb-unit-sm">Projected Aggregate</span>
+<div class="font-display-lg text-[64px] leading-none text-primary transition-all" id="projected-result">87.4%</div>
+<div class="hidden mt-unit-lg p-unit-md bg-error-container text-on-error-container rounded-lg flex items-start gap-unit-sm animate-pulse" id="risk-alert">
+<span class="material-symbols-outlined">warning</span>
+<div>
+<p class="font-bold text-label-md">CRITICAL RISK ZONE</p>
+<p class="text-body-md">Aggregate &lt; 65% detected. Immediate mentoring recommended.</p>
+<a class="mt-unit-xs inline-block font-bold underline text-primary" href="#">Book a Change Agent</a>
+</div>
+</div>
+<div class="mt-unit-lg flex items-center gap-unit-sm text-green-700" id="safe-status">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-title-md">Low Risk Profile</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-primary-container text-white p-unit-xl rounded-xl shadow-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-unit-sm mb-unit-md">
+<div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h4 class="font-title-lg text-title-lg">AI Trek Coach</h4>
+</div>
+<p class="font-body-md text-white/90 leading-relaxed">
+                            Based on your Generic Eval score (94%), you have high proficiency in Logical Reasoning. To maintain your Frontrunner status, aim for at least 78% in the Specialization phase.
+                        </p>
+</div>
+<div class="mt-unit-xl space-y-unit-md">
+<button class="w-full py-unit-sm bg-white text-primary font-bold rounded-lg hover:bg-surface-container-low transition-colors">
+                            Explore Career Paths
+                        </button>
+<button class="w-full py-unit-sm border border-white/40 text-white font-bold rounded-lg hover:bg-white/10 transition-colors">
+                            Download Syllabus
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Real-time Aggregate Calculation Logic
+        const inputs = document.querySelectorAll('.risk-input');
+        const display = document.getElementById('projected-result');
+        const mainAggregate = document.getElementById('display-aggregate');
+        const progressBar = document.getElementById('progress-bar-aggregate');
+        const alertBox = document.getElementById('risk-alert');
+        const safeBox = document.getElementById('safe-status');
+
+        function calculateProjected() {
+            let total = 0;
+            inputs.forEach(input => {
+                const weight = parseFloat(input.dataset.weight);
+                const value = parseFloat(input.value) || 0;
+                total += value * weight;
+            });
+
+            const result = total.toFixed(1);
+            display.innerText = `${result}%`;
+
+            // Visual feedback based on thresholds
+            if (total < 65) {
+                display.classList.remove('text-primary');
+                display.classList.add('text-error');
+                alertBox.classList.remove('hidden');
+                safeBox.classList.add('hidden');
+            } else {
+                display.classList.add('text-primary');
+                display.classList.remove('text-error');
+                alertBox.classList.add('hidden');
+                safeBox.classList.remove('hidden');
+            }
+
+            // Sync with top card for simulation feel
+            mainAggregate.innerText = `${result}%`;
+            progressBar.style.width = `${result}%`;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateProjected);
+        });
+
+        // Initialize
+        calculateProjected();
+    </script>
+</body></html>

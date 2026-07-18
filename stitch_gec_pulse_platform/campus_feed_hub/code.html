@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEC Pulse | Campus Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#98cbff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#000510",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#00050e",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "on-primary-fixed-variant": "#004a77",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#68788f",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#4f5f75",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#707882",
+                        "outline-variant": "#bfc7d2",
+                        "on-secondary-container": "#501600",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404751",
+                        "secondary-container": "#fd5900",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#007cc3",
+                        "secondary": "#a83900",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#cfe5ff",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#98cbff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00629c",
+                        "on-primary-fixed": "#001d33",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#00639c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit-xs": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "unit-md": "16px",
+                        "unit-lg": "24px",
+                        "unit-xl": "32px",
+                        "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Persistent Shell) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface border-r border-outline-variant flex flex-col py-unit-xl z-50">
+<div class="px-unit-md mb-unit-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">GEC Pulse</h1>
+<p class="text-label-md text-on-surface-variant font-label-md">Frontrunners Initiative</p>
+</div>
+<nav class="flex-1 space-y-unit-xs">
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md border-l-4 border-primary text-primary font-title-md text-title-md bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span>Campus Feed</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>My Trek</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Change Agent Booking</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>GEC Wiki Vault</span>
+</a>
+</nav>
+<div class="mt-auto px-unit-md">
+<div class="bg-primary-container text-on-primary-container p-unit-md rounded-xl mb-unit-lg flex items-center justify-between">
+<span class="font-title-md text-title-md">Karma XP 🔥 140</span>
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div class="space-y-unit-xs border-t border-outline-variant pt-unit-md">
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-lg hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-lg hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-margin-desktop z-40">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Campus Feed</h2>
+<div class="flex items-center gap-unit-lg">
+<div class="relative flex items-center">
+<input class="bg-surface-container-low border-none rounded-full px-unit-lg py-2 w-64 text-body-md focus:ring-2 focus:ring-primary" placeholder="Search milestones..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant" data-icon="search">search</span>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant relative transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center gap-unit-sm border-l border-outline-variant pl-unit-lg">
+<div class="text-right">
+<p class="text-label-md font-bold text-on-surface">Rahul Sharma</p>
+<p class="text-label-sm text-on-surface-variant">Batch 41 | Java Fullstack</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of Rahul Sharma, a young Indian tech professional with a warm smile, wearing a modern business-casual navy polo shirt. The background is a softly blurred office environment with natural lighting and a clean, high-end corporate aesthetic matching the blue and white palette of the UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAti1SDa5ChFuXMNEQj3vAWUh_7Qb5bpslq4WRHqVx4_YYdaMPufgAdLt_lqeo8T8fNm3KyEVKCr10Y9l9qk5ciroOlIMz1jDx5sUTTIjYXxy210cpm9F7_Yjb1s1BjW3RyUVc80USR41XchfK6nq2uUU4vH9lpxoDLPdkIVXnA4HHrKL0_MzcaB26XwicHZnL1YDPaNbpzuZHh3gdc4LqKIWkfio7w1YQ6ciUETUuioRVNFrz7drNYP3sCpchzjhFW_7vxHSAji0xG"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-[1400px] mx-auto p-margin-desktop grid grid-cols-10 gap-gutter">
+<!-- Feed Area (70%) -->
+<section class="col-span-7 space-y-unit-lg">
+<!-- Post Creator -->
+<div class="glass-card rounded-xl p-unit-lg shadow-sm">
+<div class="flex gap-unit-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Close up of a student avatar for Rahul Sharma in a professional software development environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgbcyF_bVzsWBHFTKSyKn2QkVLlUJc-maIVkBediHefmA9D1nHP5FIvTAU80ZsJPWD6w39mkyEHrunGjh50qssGQH0Liqz5Vdjp1Nzn81E_LKuC-Mo_YQsh2sPJKYwEWNoXK0MRPrxq07j3DPIzfIrgXPZWsCcpGDJpHJ2iq-MSd6dqfLUt_UbfY28JFsb72M9UFPUrEfUmoMPdGs5-XDFrqsUoGgozovVCGp-7lU78HW6-z9W6wmnStz3zqCmbj0kMEgoINJAAwRk"/>
+<div class="flex-1 space-y-unit-md">
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-unit-md text-body-lg focus:border-primary focus:ring-1 focus:ring-primary min-h-[100px] resize-none transition-all" id="postInput" placeholder="Share a milestone or ask for help..."></textarea>
+<div class="flex items-center justify-between">
+<div class="flex gap-unit-sm">
+<div class="relative group">
+<button class="flex items-center gap-unit-xs px-unit-md py-2 border border-outline-variant rounded-full text-label-md font-bold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="workspace_premium">workspace_premium</span>
+                                            Add Milestone
+                                            <span class="material-symbols-outlined text-[18px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</button>
+<!-- Hidden Dropdown Placeholder -->
+</div>
+<button class="flex items-center gap-unit-xs px-unit-md py-2 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold hover:brightness-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="emergency">emergency</span>
+                                        Code Red
+                                    </button>
+</div>
+<button class="px-unit-xl py-2 bg-primary text-on-primary rounded-full font-bold text-title-md hover:bg-primary-container transition-all active:scale-95">Post</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Community Filters -->
+<div class="flex items-center gap-unit-md overflow-x-auto hide-scrollbar pb-unit-xs">
+<button class="px-unit-lg py-2 bg-primary text-on-primary rounded-full whitespace-nowrap text-label-md font-bold">#all</button>
+<button class="px-unit-lg py-2 bg-surface border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap text-label-md font-bold hover:border-primary hover:text-primary transition-all">#generic-core</button>
+<button class="px-unit-lg py-2 bg-surface border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap text-label-md font-bold hover:border-primary hover:text-primary transition-all">#java-stream</button>
+<button class="px-unit-lg py-2 bg-surface border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap text-label-md font-bold hover:border-primary hover:text-primary transition-all">#ecc-housing</button>
+<button class="px-unit-lg py-2 bg-surface border border-outline-variant text-on-surface-variant rounded-full whitespace-nowrap text-label-md font-bold hover:border-primary hover:text-primary transition-all">#maitri-vs-oasis</button>
+</div>
+<!-- Feed Posts -->
+<div class="space-y-unit-lg" id="feedContainer">
+<!-- Post 1: Milestone -->
+<article class="bg-surface border border-outline-variant rounded-xl p-unit-lg hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-unit-md">
+<div class="flex gap-unit-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Profile photo of Ananya Rao, a cheerful young woman with glasses, representing a high-achieving tech student. She is in a collaborative workspace with soft lighting. The overall style is crisp and corporate-modern with professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBevkun6Deqq99rcQdyerPRVGLC_0S4837ShQUsjkrSw5ZAJ2m_WcLYYE013oHCSjqG30P8eSUz19_XVTG39l-UJvwKQ675_TLmH6-BalvniVpXN88gBxO9EelMrNpKWTa2MtR3xTI2sg6msNlPURRm9wsUNDtiQzVsiZ5xZOwm8mcZJn-VGujeMHF3CKH-2GGox1pKIaqEpGkh0o2KyU_AXzLCu12z_tGNORMi-UvAKmwCwkGdI6QIB3ncCChFypPJ7WALbuHj2yRC"/>
+<div>
+<h4 class="text-title-md font-bold text-on-surface">Ananya Rao <span class="text-label-md font-normal text-on-surface-variant">• Batch 42</span></h4>
+<span class="inline-flex items-center gap-1 bg-[#FFF7ED] text-[#FF5A00] px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mt-1">🏆 Milestone</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<p class="text-body-lg text-on-surface mb-unit-lg">Cleared FA1: 96%! Thanks to the Java Stream mentors for the prep sessions. Feeling pumped for the next sprint! 🚀</p>
+<div class="flex items-center gap-unit-xl border-t border-outline-variant pt-unit-md">
+<button class="flex items-center gap-unit-xs text-on-surface-variant hover:text-primary transition-colors font-bold text-label-md" onclick="toggleVote(this)">
+<span class="material-symbols-outlined" data-icon="thumb_up">thumb_up</span>
+<span class="vote-count">24</span> Upvotes
+                            </button>
+<button class="flex items-center gap-unit-xs px-unit-lg py-1.5 border border-primary text-primary rounded-full text-label-md font-bold hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="celebration">celebration</span>
+                                Celebrate
+                            </button>
+</div>
+</article>
+<!-- Post 2: Code Red -->
+<article class="bg-surface border-2 border-secondary-container rounded-xl p-unit-lg hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between mb-unit-md">
+<div class="flex gap-unit-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Profile photo of Amit Patel, a concentrated young man looking at a screen in a coding bootcamp setting. Warm lighting, blue ambient tones, representing a focused student seeking help. Clean, high-resolution aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy7Gupd7TLj4PyTU1nRMNNHs6O0aEM7tFDBslmtcy3HNwMOZXWhrQvq-vUyfHx0vxGCDzfuqrocxBD6e5x-65kR037YvAgPL4yXyLRG-IMJOHBCVIFswfRO7m6tjivR8J9tWPzCCH85IHwUeqwAy6ZtR05uOZaQtVwxSJGbZjdDN7OccYDKw3iUDwBzcf4RrcfGjOEVdgY33b5aypBFVRZglOJofRUThvWQq2OZ7bfvYb7pzzCixjSSEU0cgZ8if9kDdqeYfgskd_W"/>
+<div>
+<h4 class="text-title-md font-bold text-on-surface">Amit Patel <span class="text-label-md font-normal text-on-surface-variant">• Batch 41</span></h4>
+<span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mt-1">⚠️ Urgent Code Red</span>
+</div>
+</div>
+<div class="text-label-sm text-secondary font-bold">Expires in 2h</div>
+</div>
+<p class="text-body-lg text-on-surface mb-unit-sm">Stuck on Spring Boot Bean Initialization error. "Error creating bean with name 'entityManagerFactory'". Checked all config files but no luck. Any experts online? #java-stream</p>
+<div class="flex gap-unit-xs mb-unit-lg">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[11px] text-on-surface-variant font-medium">#spring-boot</span>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[11px] text-on-surface-variant font-medium">#java-stream</span>
+</div>
+<div class="flex items-center gap-unit-xl border-t border-outline-variant pt-unit-md">
+<button class="flex items-center gap-unit-xs text-on-surface-variant font-bold text-label-md">
+<span class="material-symbols-outlined" data-icon="chat_bubble_outline">chat_bubble_outline</span>
+                                8 Comments
+                            </button>
+<button class="flex items-center gap-unit-xs px-unit-lg py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-bold hover:brightness-95 transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+                                Answer / Debug
+                            </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Panel (30%) -->
+<aside class="col-span-3 space-y-unit-lg sticky top-[calc(64px+32px)] h-fit">
+<!-- Kudos Ledger -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-unit-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+<h3 class="text-title-md font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="stars">stars</span>
+                            Kudos Ledger
+                        </h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="info">info</span>
+</div>
+<div class="p-unit-md space-y-unit-md">
+<div class="flex gap-unit-sm p-unit-sm hover:bg-surface-container-low rounded-lg transition-colors">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-[10px]">VK</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface"><strong>Vikram K.</strong> gifted a 'Coffee Badge' to <strong>Rohan S.</strong></p>
+<span class="text-[10px] text-on-surface-variant">2 mins ago</span>
+</div>
+</div>
+<div class="flex gap-unit-sm p-unit-sm hover:bg-surface-container-low rounded-lg transition-colors">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary font-bold text-[10px]">SM</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface"><strong>Sneha M.</strong> gave a 'Code Ninja' shoutout to <strong>Ajit P.</strong></p>
+<span class="text-[10px] text-on-surface-variant">15 mins ago</span>
+</div>
+</div>
+<div class="flex gap-unit-sm p-unit-sm hover:bg-surface-container-low rounded-lg transition-colors border-l-2 border-primary bg-primary-fixed/20">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-[10px]">RS</div>
+<div class="flex-1">
+<p class="text-body-md text-on-surface"><strong>Rahul S.</strong> received a 'Helper' badge from <strong>Amit P.</strong></p>
+<span class="text-[10px] text-on-surface-variant">1h ago</span>
+</div>
+</div>
+</div>
+<button class="w-full py-2 text-label-md font-bold text-primary hover:bg-primary-fixed/20 transition-all border-t border-outline-variant">View All Recognition</button>
+</div>
+<!-- Campus Live Ticker -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="flex bg-surface-container-low border-b border-outline-variant">
+<button class="flex-1 py-3 text-label-md font-bold border-b-2 border-primary text-primary transition-all" id="tabMaitri" onclick="switchTickerTab('maitri')">Maitri Menu</button>
+<button class="flex-1 py-3 text-label-md font-bold text-on-surface-variant hover:text-primary transition-all" id="tabOasis" onclick="switchTickerTab('oasis')">Oasis Menu</button>
+</div>
+<div class="p-unit-md">
+<div class="space-y-unit-sm" id="tickerContent">
+<div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+<span class="text-body-md font-medium">Paneer Butter Masala</span>
+<span class="text-label-sm px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">Veg</span>
+</div>
+<div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+<span class="text-body-md font-medium">Jeera Rice &amp; Dal Tadka</span>
+<span class="text-label-sm px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">Veg</span>
+</div>
+</div>
+<div class="mt-unit-xl pt-unit-md border-t border-outline-variant">
+<p class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-unit-sm">Next Big Milestone</p>
+<div class="bg-error-container text-on-error-container p-unit-md rounded-xl text-center">
+<h4 class="text-title-md font-bold mb-1">FA2 Exams Countdown</h4>
+<div class="grid grid-cols-3 gap-1">
+<div>
+<p class="text-headline-md font-extrabold" id="countdown-days">04</p>
+<p class="text-[9px] uppercase font-bold">Days</p>
+</div>
+<div>
+<p class="text-headline-md font-extrabold" id="countdown-hours">18</p>
+<p class="text-[9px] uppercase font-bold">Hrs</p>
+</div>
+<div>
+<p class="text-headline-md font-extrabold" id="countdown-mins">42</p>
+<p class="text-[9px] uppercase font-bold">Mins</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Ad/Promotion Card -->
+<div class="relative overflow-hidden rounded-xl h-48 group cursor-pointer shadow-md">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic and vibrant digital poster for a Hackathon at GEC Pulse. The image features neon blue and orange streaks of light, abstract circuit board patterns, and a silhouette of a developer. The style is ultra-modern, high-contrast, and energetic, conveying excitement and high-tech innovation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhVFt5wVPP3QbE9XEeU4DdgHKOis_o4-886x_5xS8bpJsjbhRypKx2p1gDDpPfPDF8ELPJd96LGFodELv7t4LBhN0PLlm-Wtm8avM_07hiXgTBibqKUYoVjQNGDXmB2IE3a1BFqmNY6tPAiqDpbWbiixMwE4RODIlAOfh7bpcQgL_mvWKORQUUbCfYg_GjU5O7fQF6Zsbuy61wPLrEij8PFWZ7MLeShqd5M5Kbjers8X4JjXJTNWlUcWFk73j4F4Pjnqa8OJwUI-ws')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-unit-md text-white">
+<span class="text-label-sm bg-secondary px-2 py-0.5 w-fit rounded font-bold mb-2">UPCOMING</span>
+<h4 class="font-bold text-title-md leading-tight">Frontrunners Hackathon 2024</h4>
+<p class="text-label-md opacity-80">Win XP &amp; Internships with GEC Labs</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+        // Mock State - Ticker Switching
+        function switchTickerTab(tab) {
+            const ticker = document.getElementById('tickerContent');
+            const tabM = document.getElementById('tabMaitri');
+            const tabO = document.getElementById('tabOasis');
+
+            if (tab === 'maitri') {
+                tabM.classList.add('border-primary', 'text-primary');
+                tabO.classList.remove('border-primary', 'text-primary');
+                tabO.classList.add('text-on-surface-variant');
+                ticker.innerHTML = `
+                    <div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+                        <span class="text-body-md font-medium">Paneer Butter Masala</span>
+                        <span class="text-label-sm px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">Veg</span>
+                    </div>
+                    <div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+                        <span class="text-body-md font-medium">Jeera Rice & Dal Tadka</span>
+                        <span class="text-label-sm px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">Veg</span>
+                    </div>
+                `;
+            } else {
+                tabO.classList.add('border-primary', 'text-primary');
+                tabM.classList.remove('border-primary', 'text-primary');
+                tabM.classList.add('text-on-surface-variant');
+                ticker.innerHTML = `
+                    <div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+                        <span class="text-body-md font-medium">Chicken Dum Biryani</span>
+                        <span class="text-label-sm px-2 py-0.5 bg-red-100 text-red-700 rounded-full font-bold">Non-Veg</span>
+                    </div>
+                    <div class="flex justify-between items-center p-unit-sm bg-surface-container rounded-lg">
+                        <span class="text-body-md font-medium">Veg Kurma & Parotta</span>
+                        <span class="text-label-sm px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">Veg</span>
+                    </div>
+                `;
+            }
+        }
+
+        // Mock State - Upvoting
+        function toggleVote(btn) {
+            const countSpan = btn.querySelector('.vote-count');
+            let count = parseInt(countSpan.innerText);
+            
+            if (btn.dataset.voted === "true") {
+                btn.dataset.voted = "false";
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-on-surface-variant');
+                countSpan.innerText = count - 1;
+            } else {
+                btn.dataset.voted = "true";
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('text-primary');
+                countSpan.innerText = count + 1;
+                
+                // Micro-interaction
+                btn.classList.add('scale-110');
+                setTimeout(() => btn.classList.remove('scale-110'), 150);
+            }
+        }
+
+        // Countdown Logic
+        setInterval(() => {
+            const mins = document.getElementById('countdown-mins');
+            let m = parseInt(mins.innerText);
+            if(m > 0) mins.innerText = (m - 1).toString().padStart(2, '0');
+            else mins.innerText = "59";
+        }, 60000);
+    </script>
+</body></html>

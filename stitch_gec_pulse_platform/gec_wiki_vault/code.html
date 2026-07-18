@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEC Wiki Vault | GEC Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .code-block {
+            font-family: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#98cbff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#000510",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#00050e",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "on-primary-fixed-variant": "#004a77",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#68788f",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#4f5f75",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#707882",
+                        "outline-variant": "#bfc7d2",
+                        "on-secondary-container": "#501600",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404751",
+                        "secondary-container": "#fd5900",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#007cc3",
+                        "secondary": "#a83900",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#cfe5ff",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#98cbff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00629c",
+                        "on-primary-fixed": "#001d33",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#00639c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit-xs": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "unit-md": "16px",
+                        "unit-lg": "24px",
+                        "unit-xl": "32px",
+                        "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface border-r border-outline-variant flex flex-col py-unit-xl z-50" id="side-nav">
+<div class="px-unit-md mb-unit-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">GEC Pulse</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Frontrunners Initiative</p>
+</div>
+<nav class="flex-1 space-y-unit-xs">
+<!-- Nav Item: Campus Feed -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span>Campus Feed</span>
+</a>
+<!-- Nav Item: My Trek -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>My Trek</span>
+</a>
+<!-- Nav Item: Change Agent Booking -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Change Agent Booking</span>
+</a>
+<!-- Nav Item: GEC Wiki Vault (ACTIVE) -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md border-l-4 border-primary text-primary font-title-md text-title-md bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span>GEC Wiki Vault</span>
+</a>
+</nav>
+<div class="mt-auto px-unit-md space-y-unit-sm">
+<div class="flex items-center gap-unit-md p-unit-sm bg-secondary-fixed rounded-lg mb-unit-lg">
+<span class="text-secondary font-bold">Karma XP 🔥 140</span>
+</div>
+<a class="flex items-center gap-unit-md py-unit-xs text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-xs text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+<div class="flex items-center gap-unit-md pt-unit-md border-t border-outline-variant mt-unit-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of Rahul Sharma, a corporate executive with a friendly yet authoritative expression. He is wearing a modern charcoal grey blazer. The background is a soft-focus high-end office environment with natural daylight and subtle blue accents reflecting a high-performance tech brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIdC7RPoXhj7z60vUOAYMboWHn6aTSbj19i30ePSgxg6WMaDEAxpNyM-Gn7SaXbklDTEmLkWUY3FuSdGB-55FHY4kPRltDXku9ZcaSr3KsVhVEUSqblR5oTSS-CYsYbWNNZ1KqUYV0C5ZGM09UEiD3cRbbSKKPDL9qCi4Mu6A_9gLsypq9QRzhu1LbcdNZIQThVtt3PJeURLGJ_bX4YAShr7eVCX2irJLbSMsFPFTmUspzob7l80kpqvv-lPK867e5qEkO8a3xWv1k"/>
+<div class="overflow-hidden">
+<p class="text-label-md font-bold truncate">Rahul Sharma</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Lead Frontrunner</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex flex-col h-screen">
+<!-- Top App Bar / Search Banner -->
+<header class="h-16 flex items-center justify-between px-margin-desktop bg-surface border-b border-outline-variant shrink-0">
+<div class="flex-1 max-w-2xl relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-outline-variant rounded-full bg-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search internal exam patterns, grading scripts, or error logs..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<span class="text-[10px] font-bold text-outline border border-outline-variant px-1.5 py-0.5 rounded">CMD + K</span>
+</div>
+</div>
+<div class="flex items-center gap-unit-lg ml-unit-xl">
+<button class="p-2 hover:bg-surface-container rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-unit-sm">
+<span class="text-label-md font-bold text-on-surface">Wiki Vault</span>
+<span class="text-primary material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+</div>
+</header>
+<!-- Wiki Interface: Split Panel -->
+<section class="flex-1 flex overflow-hidden">
+<!-- Left Navigation (30%) -->
+<nav class="w-80 bg-surface border-r border-outline-variant flex flex-col overflow-y-auto no-scrollbar py-unit-lg">
+<div class="px-unit-lg mb-unit-md">
+<h2 class="text-label-sm font-label-sm text-outline uppercase tracking-[0.2em] mb-unit-sm">Knowledge Clusters</h2>
+</div>
+<ul class="space-y-1">
+<li>
+<button class="w-full flex items-center justify-between px-unit-lg py-unit-md text-left text-on-surface-variant hover:bg-surface-container transition-all group">
+<div class="flex items-center gap-unit-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="architecture">architecture</span>
+<span class="text-body-md font-medium">FA1 Blueprint</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</li>
+<li>
+<button class="w-full flex items-center justify-between px-unit-lg py-unit-md text-left text-on-surface-variant hover:bg-surface-container transition-all group">
+<div class="flex items-center gap-unit-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="terminal">terminal</span>
+<span class="text-body-md font-medium">Grading Script Quirks</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</li>
+<li>
+<button class="w-full flex items-center justify-between px-unit-lg py-unit-md text-left text-primary bg-primary-fixed/30 border-r-4 border-primary group">
+<div class="flex items-center gap-unit-md">
+<span class="material-symbols-outlined" data-icon="bug_report" style="font-variation-settings: 'FILL' 1;">bug_report</span>
+<span class="text-body-md font-bold">Common Error Exceptions</span>
+</div>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</li>
+<li>
+<button class="w-full flex items-center justify-between px-unit-lg py-unit-md text-left text-on-surface-variant hover:bg-surface-container transition-all group">
+<div class="flex items-center gap-unit-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="route">route</span>
+<span class="text-body-md font-medium">Stream Selection Strategy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</li>
+</ul>
+<div class="mt-unit-xl px-unit-lg">
+<div class="p-unit-md rounded-xl bg-surface-container-high border border-outline-variant relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-label-sm font-bold text-primary mb-1">PRO TIP</p>
+<p class="text-body-md text-on-surface">Use <span class="font-mono text-secondary">#tags</span> to filter specific legacy versions.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="lightbulb">lightbulb</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-unit-lg">
+<button class="w-full py-unit-sm px-unit-md bg-primary text-on-primary rounded-lg font-title-md flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                        Contribute Entry
+                    </button>
+</div>
+</nav>
+<!-- Right Content (70%) -->
+<article class="flex-1 overflow-y-auto bg-surface-container-lowest p-unit-xl lg:p-12 no-scrollbar">
+<div class="max-w-4xl mx-auto">
+<!-- Article Header -->
+<nav class="flex items-center gap-2 text-label-md text-outline mb-unit-lg">
+<span>Wiki Vault</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span>Common Error Exceptions</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-bold">FA1 Grading Failures</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-unit-md">Handling Automated Grading Script Failures in FA1 Environments</h1>
+<div class="flex items-center gap-unit-md mb-unit-xl py-unit-sm border-y border-outline-variant">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-primary-fixed border-2 border-surface flex items-center justify-center text-primary font-bold text-[10px]">JD</div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed border-2 border-surface flex items-center justify-center text-secondary font-bold text-[10px]">RS</div>
+</div>
+<p class="text-label-md text-on-surface-variant">
+                            Last edited by <span class="font-bold text-on-surface">Rahul Sharma</span> • 2 hours ago
+                        </p>
+<div class="ml-auto flex items-center gap-unit-sm">
+<span class="px-2 py-0.5 bg-surface-container text-outline text-[10px] font-bold rounded uppercase">Legacy v2.4</span>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[10px] font-bold rounded uppercase">Critical</span>
+</div>
+</div>
+<!-- Markdown Content Simulation -->
+<div class="space-y-unit-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p>
+                            In high-density FA1 (Foundation Assessment) environments, the automated grading script occasionally fails to resolve nested package dependencies. This typically manifests as a <code class="bg-surface-container-high px-1 rounded text-secondary-fixed-dim bg-secondary/80">NullPointerReference</code> or <code class="bg-surface-container-high px-1 rounded text-secondary-fixed-dim bg-secondary/80">ClassNotFoundException</code> during the post-compile verification phase.
+                        </p>
+<h3 class="font-title-lg text-title-lg text-on-surface mt-unit-xl">The Core Issue</h3>
+<p>
+                            The validator expects a rigid hierarchical structure. If the source files are flattened or if a custom build tool (like Gradle 7.x+) is used without the specific GEC-wrapper, the directory mapping breaks.
+                        </p>
+<div class="bg-surface-container border-l-4 border-secondary p-unit-md rounded-r-lg my-unit-xl">
+<div class="flex items-center gap-unit-sm mb-unit-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="warning">warning</span>
+<span class="text-title-md font-bold text-secondary">Attention</span>
+</div>
+<p class="text-body-md text-on-surface">DO NOT attempt to manually rename the .gec_config file. This will trigger the anti-tamper protocol and lock the submission for 24 hours.</p>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Mandatory Directory Structure Fix</h3>
+<p>
+                            To bypass the validation lag, restructure your project as follows before hitting the "Submit" trigger. This ensures the script maps the bytecode to the correct student ID metadata.
+                        </p>
+<!-- Code Block -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-unit-lg code-block text-sm overflow-x-auto shadow-lg border border-outline">
+<div class="flex items-center justify-between mb-unit-md border-b border-outline-variant/30 pb-unit-sm">
+<span class="text-xs uppercase tracking-widest text-outline-variant">Project Tree Structure</span>
+<button class="hover:text-primary transition-colors flex items-center gap-1" onclick="copyCode()">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+<span class="text-[10px]">Copy</span>
+</button>
+</div>
+<pre class="leading-relaxed"><code>root/
+├── .gec_internal/
+│   ├── metadata.json
+│   └── validator_cache/    &lt;-- Ensure this is empty
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com.gec.frontrunner/
+│   │   │       ├── core/
+│   │   │       └── utils/  &lt;-- Move custom exceptions here
+│   └── resources/
+└── build.gec.wrapper       &lt;-- Ver: 1.8.2 Required</code></pre>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Stream Selection Impact</h3>
+<p>
+                            Note that these grading quirks are 40% more prevalent in the **FinTech** and **Cloud Architecture** streams due to the high-load simulation modules. If you are experiencing persistent script timeouts, check your heap memory allocation in the <code class="px-1 bg-surface-container rounded text-primary">.env.gec</code> configuration.
+                        </p>
+</div>
+<!-- Footer / Interaction -->
+<div class="mt-unit-xl pt-unit-xl border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-unit-md">
+<button class="flex items-center gap-unit-xs px-unit-md py-unit-sm border border-outline-variant rounded-full hover:bg-primary-fixed/20 hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary" data-icon="thumb_up">thumb_up</span>
+<span class="text-label-md">Helpful (42)</span>
+</button>
+<button class="flex items-center gap-unit-xs px-unit-md py-unit-sm border border-outline-variant rounded-full hover:bg-error-container/20 hover:border-error transition-all group">
+<span class="material-symbols-outlined text-outline group-hover:text-error" data-icon="flag">flag</span>
+<span class="text-label-md">Report Obsolete</span>
+</button>
+</div>
+<div class="flex gap-unit-sm">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Success Toast (Hidden) -->
+<div class="fixed bottom-unit-xl right-unit-xl bg-inverse-surface text-inverse-on-surface px-unit-lg py-unit-md rounded-xl shadow-2xl transform translate-y-24 transition-transform duration-300 flex items-center gap-unit-md z-[100]" id="copy-toast">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="check_circle">check_circle</span>
+<span class="text-body-md font-bold">Directory structure copied to clipboard</span>
+</div>
+<script>
+        function copyCode() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('translate-y-24');
+            toast.classList.add('translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+                toast.classList.remove('translate-y-0');
+            }, 3000);
+        }
+
+        // Mock Search Interaction
+        document.querySelector('input').addEventListener('focus', function() {
+            this.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        document.querySelector('input').addEventListener('blur', function() {
+            this.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+
+        // Tab Switching Logic (Visual Only)
+        const tabs = document.querySelectorAll('nav ul li button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => {
+                    t.classList.remove('text-primary', 'bg-primary-fixed/30', 'border-r-4', 'border-primary', 'font-bold');
+                    t.classList.add('text-on-surface-variant', 'hover:bg-surface-container');
+                    const icon = t.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                });
+                this.classList.add('text-primary', 'bg-primary-fixed/30', 'border-r-4', 'border-primary', 'font-bold');
+                this.classList.remove('text-on-surface-variant', 'hover:bg-surface-container');
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GEC Pulse - Change Agent Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#98cbff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#000510",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#00050e",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed": "#380d00",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "on-primary-fixed-variant": "#004a77",
+                        "surface-container": "#eceef0",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary-container": "#68788f",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary": "#4f5f75",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#707882",
+                        "outline-variant": "#bfc7d2",
+                        "on-secondary-container": "#501600",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404751",
+                        "secondary-container": "#fd5900",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#007cc3",
+                        "secondary": "#a83900",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#cfe5ff",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#98cbff",
+                        "on-primary": "#ffffff",
+                        "primary": "#00629c",
+                        "on-primary-fixed": "#001d33",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-tint": "#00639c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit-xs": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "32px",
+                        "unit-md": "16px",
+                        "unit-lg": "24px",
+                        "unit-xl": "32px",
+                        "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #bfc7d2;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface border-r border-outline-variant flex flex-col py-unit-xl z-50" id="SideNavBar">
+<div class="px-unit-md mb-unit-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">GEC Pulse</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Frontrunners Initiative</p>
+</div>
+<nav class="flex-1 space-y-unit-xs">
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span>Campus Feed</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>My Trek</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md border-l-4 border-primary text-primary font-title-md text-title-md bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Change Agent Booking</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm px-unit-md text-on-surface-variant font-body-lg text-body-lg hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>GEC Wiki Vault</span>
+</a>
+</nav>
+<div class="mt-auto px-unit-md pt-unit-xl">
+<div class="bg-primary-fixed text-on-primary-fixed rounded-xl p-unit-md mb-unit-lg shadow-sm">
+<div class="flex items-center justify-between mb-unit-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider">Karma XP</span>
+<span class="font-bold">🔥 140</span>
+</div>
+<div class="w-full bg-primary/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[70%]"></div>
+</div>
+</div>
+<div class="space-y-unit-xs">
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-lg hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-unit-md py-unit-sm text-on-surface-variant font-body-lg hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-md font-label-md">Help Center</span>
+</a>
+</div>
+<div class="flex items-center gap-unit-md mt-unit-lg pt-unit-md border-t border-outline-variant">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of Rahul Sharma, a corporate executive in a modern environment with soft focus office background. He is wearing a sharp navy blue suit with a crisp white shirt, radiating confidence and approachability. High-key lighting highlights his professional features in a clean, corporate-modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaEXCtRCscMFwzX4k-MLeLxd8cVBJyExoq0qW5v75eFjbYMG7t48qbrKuiuBW6fKRX5L9lLejQCdmm_ox4TEtsQv-qwFT_VEyRljkxsDQDIrsV7JT7pY8aGf9q4fg3Y8iDgoo-f7TtjUnoeqAZ30T84mk86GwN8OZ21I_MgfZoJuCTsfMScBmdkN6WG-0pa0rEhG3BFf8aBYZrXgJxRxJDThEIAjeYqbcWq9OTFDjvVVHAM8F82TmC1LYe_wTiudRam7rpoyWUtmOD"/>
+</div>
+<div class="flex flex-col">
+<span class="text-body-md font-title-md text-on-surface truncate w-32">Rahul Sharma</span>
+<span class="text-label-md text-on-surface-variant">L4 Developer</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 h-screen flex flex-col relative">
+<!-- TopAppBar -->
+<header class="h-16 flex items-center justify-between px-margin-desktop w-full bg-surface border-b border-outline-variant z-40" id="TopAppBar">
+<div class="flex items-center gap-unit-md">
+<span class="font-headline-md text-headline-md font-extrabold text-primary">Change Agent Hub</span>
+</div>
+<div class="flex items-center gap-unit-lg">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md w-64 focus:ring-2 focus:ring-primary outline-none" placeholder="Global search..." type="text"/>
+</div>
+<div class="flex items-center gap-unit-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-container flex items-center justify-center text-white font-bold text-xs cursor-pointer">
+                        RS
+                    </div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto custom-scroll p-margin-desktop">
+<!-- Welcome Hero (Asymmetric Layout) -->
+<div class="grid grid-cols-12 gap-unit-lg mb-unit-xl">
+<div class="col-span-8 bg-primary rounded-xl p-unit-xl text-white relative overflow-hidden shadow-md">
+<div class="relative z-10 max-w-lg">
+<h2 class="font-headline-lg text-headline-lg mb-unit-sm">Accelerate your growth.</h2>
+<p class="font-body-lg text-body-lg opacity-90 mb-unit-lg">Book a personalized 1-on-1 session with our top Change Agents to debug complex flows, master new stacks, or refine your architectural approach.</p>
+<div class="flex gap-unit-md">
+<span class="bg-white/20 px-unit-md py-1 rounded-full text-label-md font-label-md backdrop-blur-sm">450+ Active Agents</span>
+<span class="bg-white/20 px-unit-md py-1 rounded-full text-label-md font-label-md backdrop-blur-sm">2k+ Debug Sessions</span>
+</div>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/3 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[160px] absolute -right-8 -bottom-8" data-icon="rocket_launch" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+</div>
+<div class="col-span-4 bg-surface-container rounded-xl p-unit-xl flex flex-col justify-between border border-outline-variant">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-unit-xs">Next Session</h3>
+<p class="text-on-surface-variant font-body-md">You have no upcoming bookings.</p>
+</div>
+<button class="bg-secondary text-white font-title-md py-unit-sm px-unit-lg rounded-lg hover:bg-secondary/90 transition-all flex items-center justify-center gap-unit-sm">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                        View History
+                    </button>
+</div>
+</div>
+<!-- Directory Controls -->
+<div class="sticky top-0 z-30 bg-background/80 backdrop-blur-md py-unit-md mb-unit-lg border-b border-outline-variant/30">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-unit-lg">
+<div class="flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="filter_alt">filter_alt</span>
+<input class="w-full bg-white border border-outline-variant rounded-xl pl-12 pr-4 py-3 text-body-md focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all shadow-sm" id="agentSearch" placeholder="Filter agents by name or tech stack (Java, SQL, Python, Cloud)..." type="text"/>
+</div>
+<div class="flex items-center gap-unit-sm overflow-x-auto pb-2 md:pb-0">
+<button class="px-unit-lg py-2 rounded-full bg-primary text-white text-label-md font-bold whitespace-nowrap">All Stack</button>
+<button class="px-unit-lg py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container transition-all whitespace-nowrap">Java</button>
+<button class="px-unit-lg py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container transition-all whitespace-nowrap">Python</button>
+<button class="px-unit-lg py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container transition-all whitespace-nowrap">Cloud Native</button>
+<button class="px-unit-lg py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant text-label-md hover:bg-surface-container transition-all whitespace-nowrap">SQL/DB</button>
+</div>
+</div>
+</div>
+<!-- Mentor Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-unit-lg" id="mentorGrid">
+<!-- Card 1 -->
+<div class="mentor-card bg-white rounded-xl border border-outline-variant hover:shadow-md transition-all group overflow-hidden" data-stack="java spring boot sql">
+<div class="h-24 bg-gradient-to-r from-primary to-blue-400 relative">
+<div class="absolute -bottom-6 left-unit-md w-20 h-20 rounded-xl overflow-hidden border-4 border-white shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A highly professional close-up of Ananya Rao, a senior female software engineer with a friendly and expert demeanor. She is standing in a brightly lit, modern glass office with technological motifs. The lighting is soft but professional, emphasizing her expertise and warmth in a clean, light-mode corporate visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUlgJYA1anz9oE76DdT2v4wdn8ahCrgvyHgfl2MjpKCn6EE9gvYjq-bouHBJS-vGOE9o2psEhc6eVugCQ444UY7qlYkzPVPgooz7_bkA3Tkcrg22R6biG4queMIzk1l5SPPUCHWJwLRPDYiFOVP_doz-qUVQF9LadiGV2KCQWuG-kIRJec85YvcI8Ur534ZdYmftQ76teMKZKMsTK64AwOwE2H15vdfY3lnE7REFD0Hl6jNV5CPAKKW6v6AlBjialCKCGacSKc7ne5"/>
+</div>
+</div>
+<div class="pt-8 px-unit-md pb-unit-md">
+<div class="flex items-start justify-between mb-unit-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Ananya Rao</h4>
+<p class="text-label-md text-on-surface-variant">Technical Lead @ Cloud-X</p>
+</div>
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md">4.9</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-unit-xs my-unit-md">
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Java</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Spring Boot</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Microservices</span>
+</div>
+<div class="grid grid-cols-2 gap-unit-sm mb-unit-lg bg-surface-container-lowest p-unit-sm rounded-lg border border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">FA1 Score</span>
+<span class="font-bold text-primary">96%</span>
+</div>
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Sessions</span>
+<span class="font-bold text-on-surface">124</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-unit-sm rounded-lg font-title-md hover:bg-primary transition-all active:scale-95" onclick="openBooking('Ananya Rao')">Book Debug Session</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="mentor-card bg-white rounded-xl border border-outline-variant hover:shadow-md transition-all group overflow-hidden" data-stack="python django cloud aws">
+<div class="h-24 bg-gradient-to-r from-secondary to-orange-400 relative">
+<div class="absolute -bottom-6 left-unit-md w-20 h-20 rounded-xl overflow-hidden border-4 border-white shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean portrait of Marcus Chen, a male cloud architect in a sleek tech-focused environment. He wears a professional polo shirt and thin-rimmed glasses, presenting a calm, methodical, and expert look. Soft sunlight streams through high office windows, maintaining a premium light-mode corporate aesthetic with subtle blue and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALKhJoaixTqJjt8lxmhitey3Cqs0WR_6r2CGep-V3FJVvBXNBxbdYNgXNMDhu-uVjiQfoRyC_3aqlAAf3YcslGSyJQ2f6lfnDv4AUJkBCYFVRW4rbrusKhgYhcSbSAQ--A1Wb4EodfOpsYX377t7uZbx9YxIV0s4SHgNoF-wt-0lG2KaX8-ehzLI595aehqBbxvieE9WXC5h8d0GAfp7iCI-4glZDoZcB3GoYiCWKq5BHs2Rt3dYzfOs59YisrL6PMbWL6g_0B1Y3Z"/>
+</div>
+</div>
+<div class="pt-8 px-unit-md pb-unit-md">
+<div class="flex items-start justify-between mb-unit-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Marcus Chen</h4>
+<p class="text-label-md text-on-surface-variant">Cloud Solutions Architect</p>
+</div>
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md">4.8</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-unit-xs my-unit-md">
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Python</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">AWS</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">DevOps</span>
+</div>
+<div class="grid grid-cols-2 gap-unit-sm mb-unit-lg bg-surface-container-lowest p-unit-sm rounded-lg border border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">FA1 Score</span>
+<span class="font-bold text-primary">92%</span>
+</div>
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Sessions</span>
+<span class="font-bold text-on-surface">88</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-unit-sm rounded-lg font-title-md hover:bg-primary transition-all active:scale-95" onclick="openBooking('Marcus Chen')">Book Debug Session</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="mentor-card bg-white rounded-xl border border-outline-variant hover:shadow-md transition-all group overflow-hidden" data-stack="sql postgresql node backend">
+<div class="h-24 bg-gradient-to-r from-tertiary to-slate-400 relative">
+<div class="absolute -bottom-6 left-unit-md w-20 h-20 rounded-xl overflow-hidden border-4 border-white shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of Elena Rodriguez, a confident senior database administrator. She is in a sleek, minimalist workplace with data visualizations in the background. The aesthetic is high-density corporate professional, with a focus on reliability and precision. Lighting is high-key and pristine, emphasizing a modern light-mode design with subtle slate and orange accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3Grn1Xl1HLpQ2kx-1CcrJtqGpwgIAlDHXzgh4dw-Q2Qy_6mzCQ4dmMELN1p31wzkkgXDJpjOztUUE4HrrhL6xGzPDg1StmmNh86dTJI7mwbiukgk5-XNvPK4daBx8cb-bbLGiZb6-a7Rj0w4Q5jzNbnMtAys3ciUG8O3xeJo-03lrLM1cErMBBgAQOG60ExZiM-iWmEfPvK5MEVjASyeUJAQ29KEBEM-iS-3OIPgSN73--SJurLM-VlnjTlXuxIfSWEtSLMQzYGYR"/>
+</div>
+</div>
+<div class="pt-8 px-unit-md pb-unit-md">
+<div class="flex items-start justify-between mb-unit-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Elena Rodriguez</h4>
+<p class="text-label-md text-on-surface-variant">Senior DB Admin</p>
+</div>
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md">5.0</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-unit-xs my-unit-md">
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">SQL</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">PostgreSQL</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Node.js</span>
+</div>
+<div class="grid grid-cols-2 gap-unit-sm mb-unit-lg bg-surface-container-lowest p-unit-sm rounded-lg border border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">FA1 Score</span>
+<span class="font-bold text-primary">99%</span>
+</div>
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Sessions</span>
+<span class="font-bold text-on-surface">210</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-unit-sm rounded-lg font-title-md hover:bg-primary transition-all active:scale-95" onclick="openBooking('Elena Rodriguez')">Book Debug Session</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="mentor-card bg-white rounded-xl border border-outline-variant hover:shadow-md transition-all group overflow-hidden" data-stack="java cloud docker k8s">
+<div class="h-24 bg-gradient-to-r from-blue-600 to-indigo-400 relative">
+<div class="absolute -bottom-6 left-unit-md w-20 h-20 rounded-xl overflow-hidden border-4 border-white shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A modern portrait of David Kim, an enterprise developer with a focus on cloud-native systems. He is wearing a professional grey sweater and smiling confidently in a futuristic office environment with soft glowing blue panels in the background. The lighting is crisp and clean, reflecting a high-performance corporate-modern aesthetic in light mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7oqJUVj3SIa1tUUoQGJ20at1-R1_yp2SZ1zczWwQuD19gFdjyXyzfGZyJ6c-VgXl4YDj5Pn4M66TkxxYM4diPD0U7vDYDIFQUTLLnPgCdVNWu478YkT0GVynHpT1LTEGAaGfpFP88Jsyff9YvmjQmBRzGFigQpTWxYdle8g9mtiyw5hR6I2mXZoqP69Aq-HEOxn0yNOeZjFfTZA6BzTFmEifSgSw1gxfrxSOiIiQzxDVFQRmyZizOSlGkVWD30y_UcUNe8-qUP2s8"/>
+</div>
+</div>
+<div class="pt-8 px-unit-md pb-unit-md">
+<div class="flex items-start justify-between mb-unit-xs">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">David Kim</h4>
+<p class="text-label-md text-on-surface-variant">Kubernetes Evangelist</p>
+</div>
+<div class="flex items-center gap-1 text-secondary font-bold">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-md">4.7</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-unit-xs my-unit-md">
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Java</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">Docker</span>
+<span class="px-2 py-0.5 bg-surface-container-low text-on-surface-variant text-[10px] uppercase font-bold rounded">K8s</span>
+</div>
+<div class="grid grid-cols-2 gap-unit-sm mb-unit-lg bg-surface-container-lowest p-unit-sm rounded-lg border border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">FA1 Score</span>
+<span class="font-bold text-primary">89%</span>
+</div>
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Sessions</span>
+<span class="font-bold text-on-surface">45</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-white py-unit-sm rounded-lg font-title-md hover:bg-primary transition-all active:scale-95" onclick="openBooking('David Kim')">Book Debug Session</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Booking Modal -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-unit-md bg-black/40 backdrop-blur-sm" id="bookingModal">
+<div class="bg-white w-full max-w-md rounded-2xl shadow-lg overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-unit-lg border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-unit-md">
+<div class="w-10 h-10 bg-primary-fixed rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Select a Slot</h3>
+<p class="text-label-md text-on-surface-variant font-medium" id="modalMentorName">Booking with Agent</p>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-outline transition-all" onclick="closeModal()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-unit-lg">
+<p class="text-body-md text-on-surface-variant mb-unit-md">Available slots for today. Choose the most convenient format and location.</p>
+<div class="space-y-unit-sm mb-unit-xl">
+<label class="block">
+<input class="hidden peer" name="slot" type="radio" value="6:00 PM GEC-2"/>
+<div class="flex items-center justify-between p-unit-md border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container peer-checked:border-primary peer-checked:bg-primary-fixed/30 peer-checked:ring-1 peer-checked:ring-primary transition-all">
+<span class="font-title-md text-on-surface">6:00 PM</span>
+<div class="flex items-center gap-unit-xs">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="location_on">location_on</span>
+<span class="text-label-md font-bold uppercase">GEC-2</span>
+</div>
+</div>
+</label>
+<label class="block">
+<input class="hidden peer" name="slot" type="radio" value="7:30 PM ECC 92"/>
+<div class="flex items-center justify-between p-unit-md border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container peer-checked:border-primary peer-checked:bg-primary-fixed/30 peer-checked:ring-1 peer-checked:ring-primary transition-all">
+<span class="font-title-md text-on-surface">7:30 PM</span>
+<div class="flex items-center gap-unit-xs">
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="apartment">apartment</span>
+<span class="text-label-md font-bold uppercase">ECC 92</span>
+</div>
+</div>
+</label>
+<label class="block">
+<input checked="" class="hidden peer" name="slot" type="radio" value="9:00 PM Teams"/>
+<div class="flex items-center justify-between p-unit-md border border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container peer-checked:border-primary peer-checked:bg-primary-fixed/30 peer-checked:ring-1 peer-checked:ring-primary transition-all">
+<span class="font-title-md text-on-surface">9:00 PM</span>
+<div class="flex items-center gap-unit-xs text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="video_chat">video_chat</span>
+<span class="text-label-md font-bold uppercase">Microsoft Teams</span>
+</div>
+</div>
+</label>
+</div>
+<div class="flex gap-unit-md">
+<button class="flex-1 py-unit-sm rounded-lg border border-outline-variant font-title-md text-on-surface-variant hover:bg-surface-container transition-all" onclick="closeModal()">Cancel</button>
+<button class="flex-[2] py-unit-sm rounded-lg bg-primary text-white font-title-md hover:bg-primary/90 transition-all shadow-sm active:scale-95" onclick="confirmBooking()">Confirm Appointment</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-margin-desktop right-margin-desktop z-[110] transform translate-y-24 transition-transform duration-500 ease-out" id="toast">
+<div class="bg-inverse-surface text-inverse-on-surface px-unit-lg py-unit-md rounded-xl shadow-lg flex items-center gap-unit-md border border-outline/30">
+<span class="material-symbols-outlined text-green-400" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-title-md leading-none">Booking Confirmed</p>
+<p class="text-label-md opacity-80 mt-1" id="toastMessage">Your session has been scheduled.</p>
+</div>
+</div>
+</div>
+<script>
+        // Modal State Management
+        const modal = document.getElementById('bookingModal');
+        const modalName = document.getElementById('modalMentorName');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+
+        function openBooking(name) {
+            modalName.innerText = `Booking with ${name}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function confirmBooking() {
+            const selectedSlot = document.querySelector('input[name="slot"]:checked').value;
+            const mentor = modalName.innerText.replace('Booking with ', '');
+            
+            closeModal();
+            
+            // Show Success Toast
+            toastMsg.innerText = `Session with ${mentor} set for ${selectedSlot}. Check your calendar.`;
+            toast.classList.remove('translate-y-24');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 5000);
+        }
+
+        // Search Filtering Logic
+        const searchInput = document.getElementById('agentSearch');
+        const cards = document.querySelectorAll('.mentor-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            cards.forEach(card => {
+                const textContent = card.innerText.toLowerCase();
+                const stack = card.getAttribute('data-stack').toLowerCase();
+                
+                if (textContent.includes(query) || stack.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Close modal on backdrop click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Keyboard Esc support
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body></html>

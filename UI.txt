@@ -1,0 +1,234 @@
+🚀 Master Prompt for Next.js App Router Generation
+
+System Context & Tech Stack: You are a principal frontend engineer. Build a complete, fully functional, multi-page prototype for a web application named "GEC Pulse"—an exclusive platform designed for the Infosys Frontrunners initiative at the Mysuru Global Education Centre (GEC).
+
+Use Next.js (App Router), Tailwind CSS, and Lucide React for icons. Implement all components natively using clean Tailwind styling (or standard Shadcn/ui conventions if available). Every view must be self-contained with mock React state data (useState, useEffect) so that all interactions (tab changes, filters, search bars, mock form submissions, and modals) work instantly during a live demo.
+
+🎨 Visual Identity & UI Constraints (STRICT DESIGN GUIDELINES)
+
+
+
+
+
+The Theme: High-end, premium Corporate-Tech Light Mode. Clean, professional, and accessible.
+
+
+
+The Color Palette (Infosys Brand Tones):
+
+
+
+
+
+Primary Blue: #007CC3 (Used for primary actions, logos, active states, and brand highlights).
+
+
+
+Accent Orange: #FF5A00 (Used sparingly for highlights, achievements, metrics, and tags).
+
+
+
+Background Neutral: #F8FAFC (Slate-50) for the main canvas backdrop.
+
+
+
+Card Backdrop: #FFFFFF (Pure white) with standard slate borders (border-slate-200).
+
+
+
+Strict Styling Anti-Patterns (WHAT NOT TO DO):
+
+
+
+
+
+NO shitty, loud, or neon gradients. Do not use aggressive multi-color gradient fills for text, borders, or backdrops. Keep panels solid and backgrounds clean.
+
+
+
+NO generic, standard dark modes. Stick strictly to the premium light mode defined above.
+
+
+
+NO missing interactions. Every button must change visual state on :hover and :active. Drop shadows must be subtle (shadow-sm or shadow-md only).
+
+🗂️ Global Component: The Persistent Sidebar (components/Sidebar.tsx)
+
+Create a persistent left-hand navigation sidebar that stays visible across all views (w-64, h-screen, fixed, border-r border-slate-200, bg-white).
+
+
+
+
+
+Top Brand Block: Header reading "GEC Pulse" (font-sans font-bold text-2xl text-[#007CC3]). Directly beneath it, a small badge text: "Frontrunners Initiative".
+
+
+
+Navigation Routing Links: Implement client-side routing state to switch between the 4 main tabs/pages seamlessly within the UI:
+
+
+
+
+
+Campus Feed & Hub (Icon: Rss)
+
+
+
+My Trek (Roadmap) (Icon: Map)
+
+
+
+Change Agent Booking (Icon: CalendarCheck)
+
+
+
+GEC Wiki Vault (Icon: FileText)
+
+
+
+Bottom User Profile Widget: Fixed at the base of the sidebar. Displays a circular avatar, the trainee name "Rahul Sharma", Employee ID (Emp ID: 1234567), and an outstanding badge reading 🔥 140 Karma XP styled in subtle accent orange padding (bg-[#FF5A00]/10 text-[#FF5A00] font-semibold text-xs rounded-full px-2 py-1).
+
+📄 View 1: Campus Feed & Communities (app/page.tsx)
+
+Render a 2-column layout to the right of the persistent sidebar: a scrollable center feed (70% width) and a sticky informational right panel (30% width).
+
+
+
+
+
+Post Creator Box: A standard pure white rounded card card template. Includes a text area prompting "Share a milestone, certificate, or ask for debug help...". Underneath are two action elements: 📄 Add Milestone (opens a dropdown to attach mock exam achievements) and a high-contrast amber button 🚨 Code Red (Request Help). When the user types text and clicks submit, immediately append the new post to the top of the feed using active state management.
+
+
+
+Sub-GEC Community Filters: A horizontal carousel of clickable filter badges: #all, #generic-core, #java-stream, #ecc-housing, #maitri-vs-oasis. Clicking a badge must instantly filter the post array dynamically below.
+
+
+
+The Live Post Feed (Use Array State):
+
+
+
+
+
+Post Card 1 (Milestone Type): Posted by "Ananya Rao (Batch 42)". Features a large achievement card indicating 🏆 Cleared FA1: 96%. Includes an interactive upvote button that increments a counter on click, and a 👏 Celebrate action button.
+
+
+
+Post Card 2 (Urgent Code Red Help Type): Styled with an amber warning border (border-amber-300 bg-amber-50/40). Posted by "Amit Patel". Content text: "Stuck on Spring Boot Bean Creation Exception in the GEC-2 Lab. Automated grading script keeps rejecting my build. Anyone free?" Tagged with #java-stream. Clicking the Answer / Debug button opens a mock text entry box below it.
+
+
+
+Sticky Right Panel: Contains two active modules:
+
+
+
+
+
+Module A (The Kudos Ledger): A vertical feed stream documenting peer-to-peer appreciation. Text example: "Vikram K. gifted a 'Coffee Badge' to Rohan S. for staying up till 11 PM to fix his SQL arrays."
+
+
+
+Module B (Campus Live Ticker): A functional tab switcher displaying daily cafeteria lunch menus (Maitri Food Court: Butter Chicken/Paneer vs. Oasis Food Court: Samosas/Chaats) and a functional live JS clock countdown counting down days, hours, and minutes until the next scheduled FA2 Exams.
+
+📄 View 2: "My Trek" Personal Roadmap (app/roadmap/page.tsx)
+
+A dashboard tracking an individual employee's progression metrics through the GEC curriculum.
+
+
+
+
+
+Top Performance Cards Matrix: A 3-column metric layout displaying:
+
+
+
+
+
+Current Aggregate: 88.5% (Accompanied by green helper text: "13.5% above the mandatory 65% aggregate safety line").
+
+
+
+Assignments Cleared: 12 / 15.
+
+
+
+Status: Verified Frontrunner Candidate.
+
+
+
+The Interactive Stepper Timeline: A clean horizontal baseline map crossing the view panel with custom nodes:
+
+
+
+
+
+Node 1 (Green / Complete Checkmark): "Induction & Asset Allocation" -> Subtext: "Completed Day 2".
+
+
+
+Node 2 (Green / Complete Checkmark): "Generic Evaluation (FA1 Exam)" -> Subtext: "Passed (94%)".
+
+
+
+Node 3 (Blue / Glowing Animated Focus Pulse): "Stream Specialization (Full-Stack Java)" -> Subtext: "In Progress - Week 3". Includes an Update My Scores toggle button next to it.
+
+
+
+Nodes 4 & 5 (Greyed out / Muted opacity): "Advanced Capstone Project" and "Graduation / Business Group Mapping".
+
+
+
+The Extension Risk Simulation Calculator: A standalone interaction card framework. It includes slider or numeric inputs representing hypothetical upcoming lab scores. As the user alters these mock variables, a JavaScript mathematical calculation dynamically updates their projected final aggregate. If this calculated average dips under 65%, dynamically render a warning notification panel: ⚠️ Warning: Simulated Aggregate drops below 65% threshold. Click here to instantly schedule an urgent peer review session with an active Frontrunner. (Make this link programmatically click over to the Booking view).
+
+📄 View 3: Change Agent Hub (app/booking/page.tsx)
+
+A peer-mentorship appointment framework designed to satisfy the requirement of nurturing top-performing freshers as local organizational leaders.
+
+
+
+
+
+Top Directory Controller: Contains a search text field component (Search) that reads "Search for mentors by tech stack (Java, SQL, Python, Cloud)...". Typing in this input filters the array grid of available mentors below instantly.
+
+
+
+The Frontrunner Directory Grid: A responsive CSS layout grid mapping out detailed mentor identity cards.
+
+
+
+
+
+Card Template Data Example: Render a profile picture placeholder, full name ("Ananya Rao"), technical skill tags (Java, Spring Boot, SQL), an official test achievement marker (FA1 Score: 96%), and a community rating ⭐ 4.9 (24 peer reviews). Every card includes a main interactive primary button: Book Debug Session.
+
+
+
+Functional Booking Dialogue Modal: Clicking any mentor's booking button opens an absolute-centered modal overlay background backdrop. The modal presents three selectable hardcoded meeting time slot button pills for that evening (e.g., 6:00 PM - GEC-2 Food Court, 7:30 PM - ECC 92 Lounge, 9:00 PM - Online MS Teams). When a user highlights a slot and strikes a "Confirm Appointment" button, the modal dismisses smoothly and calls a successful trigger alert or toast notification message reading: "Booking Confirmed! Ananya has been notified via Outlook. Your session is locked."
+
+📄 View 4: GEC Wiki Vault (app/wiki/page.tsx)
+
+An internal institutional knowledge framework indexing hyper-specific campus curriculum strategies that generic external search engines or public AI models do not have visibility into.
+
+
+
+
+
+Header Command Box: A large search banner matching the look of a command execution bar. Input placeholder reads: "Search internal exam patterns, grading script bugs, or lab evaluation cheat sheets..." Underneath is custom text: "Institutional memory curated natively by Frontrunners. Public LLMs and outside search engines do not have access to internal validation logic."
+
+
+
+Split Technical Layout:
+
+
+
+
+
+Left Navigation Column (30%): A clean vertical tab matrix toggling through topics: FA1 Blueprint, Grading Script Quirks, Common Error Exceptions, Stream Selection Strategy.
+
+
+
+Right Content Panel (70%): Displays detailed markdown-style typography layout updating based on the left selected tab.
+
+
+
+Default Active Content State (Grading Script Quirks): Displays article header "Handling Automated Grading Script Failures in FA1 Environments". The body text details how internal automated validation systems reject local directory builds if strict system package structures are altered. Includes a dark mock code execution display block displaying the exact code structure fix necessary to pass the compilation evaluation checks successfully.
+

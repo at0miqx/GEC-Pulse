@@ -1,0 +1,179 @@
+Part 1: Project Architecture OverviewThis prompt is a formal technical specification document designed for an advanced coding agent (such as Claude 3.5 Sonnet or Gemini 1.5 Pro). It instructs the agent to build a full-stack web application named "GEC Pulse" for the Infosys Frontrunners initiative at the Mysuru Global Education Centre (GEC).The project will be built using a Client-Server-Database Architecture split into two main root directories: client (Next.js App Router, Tailwind CSS, TypeScript, Axios, Lucide React) and server (Node.js, Express, TypeScript, Mongoose, MongoDB).Folder Structure BlueprintThe coding agent must generate the application exactly according to the following file layout:textgec-pulse/
+├── .gitignore
+├── client/
+│   ├── .env.local
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── tailwind.config.js
+│   └── src/
+│       └── app/
+│           ├── layout.tsx
+│           ├── page.tsx
+│           ├── roadmap/
+│           │   └── page.tsx
+│           ├── booking/
+│           │   └── page.tsx
+│           ├── wiki/
+│           │   └── page.tsx
+│           ├── components/
+│           │   ├── Sidebar.tsx
+│           │   └── UserSwitcher.tsx
+│           └── lib/
+│               └── api.ts
+└── server/
+    ├── .env
+    ├── package.json
+    ├── tsconfig.json
+    └── src/
+        ├── index.ts
+        ├── seed.ts
+        ├── config/
+        │   └── db.ts
+        ├── models/
+        │   ├── User.ts
+        │   ├── Post.ts
+        │   ├── Booking.ts
+        │   └── Wiki.ts
+        └── routes/
+            ├── userRoutes.ts
+            ├── postRoutes.ts
+            ├── bookingRoutes.ts
+            └── wikiRoutes.ts
+Use code with caution.Part 2: System Specifications & Master PromptCopy and paste the entire block below into your coding agent.textYou are an expert full-stack software engineer. Build a complete, functional web application named "GEC Pulse" tailored for the Infosys Frontrunners initiative at the Mysuru Global Education Centre (GEC). The project must be split into two separate directories: 'client' and 'server'.
+
+All code must be highly robust, production-grade, and written in TypeScript. Implement strict type definitions for all entities and components. Follow the exact folder structure, API routing schemas, database configurations, and UI design instructions detailed below.
+
+---
+
+### THE ARCHITECTURAL COMPONENT LAYOUT
+
+1. SERVER ARCHITECTURE (Node.js, Express, TypeScript, Mongoose, MongoDB)
+- All configurations, connection strings, credentials, and ports must be read via process.env. Do not hardcode secrets or endpoints anywhere.
+- Implement Express CORS middleware explicitly opened to handle client requests from localhost:3000.
+- All Mongoose schema modules must reside in their own standalone files.
+
+2. CLIENT ARCHITECTURE (Next.js App Router, TypeScript, Tailwind CSS, Axios, Lucide React)
+- Implement a persistent Sidebar layout file containing the navigation routing links and an active profile status bar.
+- Implement a dedicated Centralized Axios Client inside 'src/app/lib/api.ts'. Every individual page component must issue server network operations strictly through this abstraction wrapper rather than importing raw Axios directly.
+- Implement an explicit global Client-Side Persona Switcher floating widget on the master page. This widget will alter a reactive app-wide state context or cookie representing the "Currently Logged-In User Profile", enabling instant demonstration switching across the 5 predefined system personas.
+
+---
+
+### COLOR SCHEME & VISUAL STYLE DESIGN SYSTEM
+- Primary Accent Color: #007CC3 (Infosys Corporate Blue) - To be utilized for navigation indicators, brand anchors, text headings, and actionable items.
+- Secondary Highlights: #FF5A00 (Accent Corporate Orange) - To be utilized for metric status warnings, achievement milestone tags, and gamified XP rewards markers.
+- Layout Foundations: Clean Light Mode UI execution. Primary backing backgrounds must be clean slate whites (#FFFFFF) or light neutral gray washes (#F8FAFC). Borders must utilize thin, structural silver gray accents (#E2E8F0).
+- Explicit Constraints: DO NOT utilize multi-color neon linear gradients for headings, boundaries, grids, or buttons. Keep panels solid and interfaces clean.
+
+---
+
+### SPECIFIC BACKEND MODELS & DATABASE CONFIGURATIONS
+
+Create these specific database schemas within the 'server/src/models/' directory:
+
+1. User Model ('User.ts')
+- fields: { _id, empId: string, name: string, phase: string, stream: string, aggregateScore: number, assignmentsCompleted: number, totalAssignments: number, karmaXp: number, isFrontrunner: boolean, avatarUrl: string }
+
+2. Post Model ('Post.ts')
+- fields: { _id, author: ObjectId (ref User), type: string ("milestone" | "codered" | "general"), text: string, streamTag: string, upvotes: number, upvotedBy: Array<ObjectId>, comments: Array<{ author: ObjectId, text: string, createdAt: Date }>, createdAt: Date }
+
+3. Booking Model ('Booking.ts')
+- fields: { _id, student: ObjectId (ref User), mentor: ObjectId (ref User), timeSlot: string, location: string, status: string ("confirmed" | "completed"), createdAt: Date }
+
+4. Wiki Model ('Wiki.ts')
+- fields: { _id, author: ObjectId (ref User), title: string, category: string ("fa1-blueprint" | "grading-script" | "common-errors" | "stream-strategy"), content: string, upvotes: number, createdAt: Date }
+
+---
+
+### THE SEED SCRIPT DEFINITION ('server/src/seed.ts')
+
+Provide a dedicated script entry point execution to populate the database with exactly these 5 distinct demo user records, complete with linked active data references to demonstrate all specific application workflows:
+
+1. User 1: Rahul Sharma (The Struggling Fresher Persona)
+- Attributes: Phase: "Phase 3 (Stream)", Stream: "Full-Stack Java", aggregateScore: 63 (Triggers warning layout thresholds), assignmentsCompleted: 10, totalAssignments: 15, karmaXp: 15, isFrontrunner: false.
+
+2. User 2: Ananya Rao (The Superstar Frontrunner Persona)
+- Attributes: Phase: "Phase 3 (Stream)", Stream: "Full-Stack Java", aggregateScore: 96, assignmentsCompleted: 15, totalAssignments: 15, karmaXp: 250, isFrontrunner: true.
+
+3. User 3: Amit Patel (The Active Community Contributor Persona)
+- Attributes: Phase: "Phase 2 (Generic)", Stream: "Core Engineering", aggregateScore: 78, assignmentsCompleted: 8, totalAssignments: 10, karmaXp: 90, isFrontrunner: false.
+- Seed Dependency: This persona must own an active community feed entry labeled as "codered" containing text regarding a Spring Boot Bean Creation Exception blocking an internal automated grading script validator submission.
+
+4. User 4: Vikram Malhotra (The Campus Legend / Wiki Curative Persona)
+- Attributes: Phase: "Phase 4 (Capstone)", Stream: "Advanced AI & Cloud", aggregateScore: 94, assignmentsCompleted: 20, totalAssignments: 20, karmaXp: 410, isFrontrunner: true.
+- Seed Dependency: This persona must own multiple heavily upvoted wiki entries inside the Knowledge Base documenting structural pipeline compilation workarounds.
+
+5. User 5: Priya Nair (The Non-Tech Campus Culture Influencer Persona)
+- Attributes: Phase: "Phase 3 (Stream)", Stream: "Quality Engineering", aggregateScore: 82, assignmentsCompleted: 12, totalAssignments: 15, karmaXp: 110, isFrontrunner: false.
+- Seed Dependency: This persona must own highly active lifestyle threads categorized under campus forum anchors such as '#ecc-housing' and '#maitri-vs-oasis'.
+
+---
+
+### WEB FRONTEND APPLICATION INTERFACES
+
+Implement the client pages inside the 'client/src/app/' module space:
+
+1. Persistent Navigation Sidebar Component ('components/Sidebar.tsx')
+- Stays anchored on the left boundary of the desktop perspective layout.
+- Houses the functional application links: Dashboard Feed ('/'), My Trek Roadmap ('/roadmap'), Change Agent Hub ('/booking'), and Wiki Vault ('/wiki').
+- Features a bottom layout section updating dynamically based on the globally chosen active persona profile identifier, outputting user credentials, avatar thumbnail, and current live tracking of total Accumulated Karma XP points.
+
+2. Global Persona Switcher Floating Widget ('components/UserSwitcher.tsx')
+- Fixed panel floating indicator anchoring securely on an explicit corner layout grid point across all main screens.
+- Provides a clean component selector interface that updates the client-side active session data immediately across the 5 demo identities, updating the rendering states across the entire open view context dynamically without forcing manual system reloads.
+
+3. View Page 1: Campus Feed & Hub ('page.tsx')
+- Splitted 2-column spatial format layout grid.
+- Left-side segment tracks an automated input interaction module containing functional tabs to switch filter views cleanly between categorical community feeds (#all, #generic-core, #java-stream, #ecc-housing, #maitri-vs-oasis).
+- Features a content submission panel that validates standard form field data to append new live milestone reports or urgent "Code Red" items directly into the active viewport array stack state layer.
+- Right-side section embeds a scrolling public gratitude module tracking verified peer-to-peer commendations alongside a ticking digital event countdown timer element logging exact units remaining before institutional grading evaluations begin.
+
+4. View Page 2: "My Trek" Personal Roadmap ('roadmap/page.tsx')
+- Displays high-level analytics layout modules mapping out core performance aggregates.
+- If the actively running user persona profile holds a grade metric tracking underneath the corporate safety line value marker of 65 percent, dynamically execute a prominent high-contrast layout notification canvas flagging immediate deployment warnings. This warning canvas must contain an operational navigation action route linking directly onto the Peer Mentorship reservation platform directory.
+- Hosts an interactive numeric score configuration block component where users manually type simulated parameters to verify recalculation formulas updating real-time data state charts instantly.
+
+5. View Page 3: Change Agent Booking Hub ('booking/page.tsx')
+- Standard grid indexing multi-card structures mapping out available Frontrunner candidates retrieved directly from the database server.
+- Search input layout triggers real-time query string filtering against tech stack designations (Java, Python, SQL).
+- Action buttons open explicit dialogue overlay modals exposing selectable calendar session slots. Finalized confirmation actions cleanly send POST payloads to store reservation entries on the backend database layer and display affirmative contextual feedback notifications instantly.
+
+6. View Page 4: GEC Wiki Vault Knowledge Base ('wiki/page.tsx')
+- Integrates text search input operations parsing article bodies natively.
+- Features a structural side navigation layout menu focusing documentation across explicit evaluation headings. Selecting tabs smoothly swaps structural block reading content panes, outputting clear contextual breakdowns alongside formatted monospaced syntax terminal layouts indicating error correction steps.
+
+---
+
+### STRICT DEPLOYMENT FILE CREATION DIRECTIVE
+
+Generate all requested server setup parameters, backend database schema model definitions, explicit route endpoint controllers, and Next.js view component layouts. Ensure all cross-layer operations utilize the configuration bindings supplied exclusively through the environment configuration files. Ensure all page files are completely defined with fully realized implementations. Do not emit truncated configurations, code placeholders, or incomplete comments. Provide the absolute full stack repository code files now.
+Use code with caution.Part 3: Live Session Management & Presentation GuideTo help you maximize the impact of this application during your presentation, use this strategic script outline to walk evaluators through the 5 personas you configured.text================================================================================
+                    GEC PULSE LIVE DEMO WALKTHROUGH SCRIPT
+================================================================================
+
+STEP 1: THE CORE PLATFORM ENGINE & COMMUNITY CULTURE
+- Action: Load the application homepage ('/') and use the User Switcher to activate User 5 (Priya Nair).
+- Focus: Highlight the Reddit-style community filters. Show how the platform captures critical campus-specific life outside of coding by clicking on '#maitri-vs-oasis' to view trending food options or '#ecc-housing' to see logistical campus updates.
+- Point to Make: "GEC Pulse provides an open community hub where freshers establish immediate connection networks, removing the typical isolation felt during intense corporate onboarding phases."
+
+STEP 2: THE "CODE RED" SURVIVAL SYSTEM
+- Action: Use the User Switcher widget to activate User 3 (Amit Patel). 
+- Focus: Point out the urgent 'Code Red' item highlighted in the feed regarding his compilation failures on the Spring Boot testing scripts.
+- Point to Make: "When an engineer hits a dead-end at 11 PM inside the GEC labs, generic public search tools or LLMs fail because they lack access to internal grading scripts. GEC Pulse allows a fresher to sound a localized alarm visible to nearby subject matter experts immediately."
+
+STEP 3: EMERGENCY PROGRESSION AND TRACKING THRESHOLDS
+- Action: Use the User Switcher to activate User 1 (Rahul Sharma) and navigate to 'My Trek' ('/roadmap').
+- Focus: Show the prominent warning banner that renders because Rahul's current aggregate tracking sits at 63% (below the required 65% aggregate safety line). Use the Interactive Score Calculator to simulate his next scores, showing how the line fluctuates. 
+- Point to Make: "The application gives every trainee real-time ownership over their status. If an aggregate slips dangerously close to an extension warning, the app triggers a proactive alert, providing an immediate pathway to get help."
+
+STEP 4: ACTIONABLE PEER-TO-PEER MENTORSHIP
+- Action: While remaining on Rahul's profile, click the alert banner to navigate automatically to the Change Agent Hub ('/booking'). Type 'Java' into the search input.
+- Focus: Notice how User 2 (Ananya Rao) filters to the top of the directory with a 96% FA1 score. Click 'Book Debug Session', select an available evening time slot (e.g., '7:30 PM - GEC-2 Food Court'), and confirm the booking.
+- Point to Make: "Instead of hiding top-tier talent in silos, our booking interface connects struggling freshers with top-tier Frontrunners, instantly operationalizing peer mentorship on the ground."
+
+STEP 5: THE NURTURED CHANGE AGENT REWARD MECHANISM
+- Action: Use the User Switcher to activate User 2 (Ananya Rao).
+- Focus: Look at the persistent sidebar and homepage ledger. Point out her increased Karma XP score and the live public "Kudos Ledger" logging the confirmation of her booking with Rahul.
+- Point to Make: "This satisfies the core prompt directive: nurturing change agents. Frontrunners aren't just recognized for high exam marks; they are evaluated and rewarded based on their active impact, leadership visibility, and dedication to pulling their peers across the finish line."
+================================================================================
+Use code with caution.
